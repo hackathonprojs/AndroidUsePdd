@@ -1,0 +1,105 @@
+<pdd-reason>Network and retrieval behavior needs centralized safe defaults without Android-side Mem0 secrets.</pdd-reason>
+<pdd-interface>
+{
+  "type": "config",
+  "config": {
+    "keys": [
+      {
+        "name": "MEMORY_BACKEND_BASE_URL",
+        "type": "String",
+        "default": "",
+        "required": false,
+        "source": "file"
+      },
+      {
+        "name": "memoryDefaultEnabled",
+        "type": "Boolean",
+        "default": false,
+        "required": true,
+        "source": "file"
+      },
+      {
+        "name": "maxRetrievedCount",
+        "type": "Int",
+        "default": 5,
+        "required": true,
+        "source": "file"
+      },
+      {
+        "name": "minimumRelevanceScore",
+        "type": "Double",
+        "default": 0.7,
+        "required": true,
+        "source": "file"
+      },
+      {
+        "name": "maxCombinedTextCharacters",
+        "type": "Int",
+        "default": 4000,
+        "required": true,
+        "source": "file"
+      },
+      {
+        "name": "stableAgentId",
+        "type": "String",
+        "default": "androiduse_assistant",
+        "required": true,
+        "source": "file"
+      }
+    ]
+  }
+}
+</pdd-interface>
+<prompt>
+You are implementing `MemoryConfig_Kotlin` as a production-ready configuration module in the Android Kotlin package `org.goldenpass.androiduse`. Centralizes safe off-by-default memory configuration and Android BuildConfig wiring. The primary exported surface is: MemoryConfig and BuildConfig MEMORY_BACKEND_BASE_URL wiring.
+
+Shared Context (canonical data model — use ONLY these fields and types)
+
+<context_data_dictionary>
+<include>prompts/_context/data_dictionary.yaml</include>
+</context_data_dictionary>
+
+CONSTRAINTS: Use ONLY the field names, types, and enum values from the data dictionary above. Do NOT invent new fields or rename existing ones.
+
+Requirements
+1. Implement the configuration module responsibility exactly: Centralizes safe off-by-default memory configuration and Android BuildConfig wiring.
+2. Provide the declared contract without renaming symbols: MemoryConfig values: backendBaseUrl, memoryDefaultEnabled=false, maxRetrievedCount=5, minimumRelevanceScore=0.70, maxCombinedTextCharacters=4000, stableAgentId=androiduse_assistant, connectTimeoutMs=2000, requestTimeoutMs=3000, maxRetries=1.
+5. Never persist or log memory text, candidate text, subject identifiers, access tokens, authorization headers, screenshots, UI trees, clipboard, notifications, coordinates, conversation history, raw reasoning, or response bodies.
+7. Preserve existing non-memory behavior, public lifecycle hooks, provider behavior, gestures, safety checks, permissions, navigation, and UI behavior unless the coordinated interface migration requires a narrow change.
+9. Required Environment: MEMORY_BACKEND_BASE_URL is optional and non-secret, defaults to empty, and is the only Android memory backend BuildConfig value. MEM0_API_KEY is forbidden on Android.
+10. Resolve the architecture/context conflict in favor of canonical shared context: expose maxCombinedTextCharacters=4000; do not implement the obsolete 4000-character bound.
+
+Dependencies
+<configure_a_non_secret_backend_url_through_buildconfig>
+<web>https://developer.android.com/build/gradle-tips#share-custom-fields-and-resource-values-with-your-app-code</web>
+</configure_a_non_secret_backend_url_through_buildconfig>
+<configure_and_reuse_one_ktor_httpclient>
+<web>https://ktor.io/docs/client-create-and-configure.html</web>
+</configure_and_reuse_one_ktor_httpclient>
+
+Prompt Dependencies:
+- None.
+
+## Required Imports (from Interface Contract Table)
+- No cross-module imports; define this module in its filepath/package and use platform/library imports only.
+
+## Dependency API Reference
+- Exact module contract: `MemoryConfig values: backendBaseUrl, memoryDefaultEnabled=false, maxRetrievedCount=5, minimumRelevanceScore=0.70, maxCombinedTextCharacters=4000, stableAgentId=androiduse_assistant, connectTimeoutMs=2000, requestTimeoutMs=3000, maxRetries=1`.
+- Call dependency methods with exactly the declared arguments and result types. Do not invent overloads, aliases, transport fields, or alternate error types.
+- For types and endpoint fields, use the included canonical context; mention only the specific fields used in implementation comments, never duplicate schema tables.
+
+Instructions
+- Generate or update the output associated by `.pddrc` with this prompt. Use the package derived from that output filepath.
+- Inspect included existing source before editing. Keep changes narrowly scoped and make coordinated caller updates only where this prompt explicitly owns an interface migration.
+- Add focused deterministic tests or test seams appropriate to this artifact. Assertions must verify both expected behavior and absence of forbidden persistence, logging, messages, and network calls.
+- Do not introduce Android-side Mem0 SDK calls, credentials, database storage, chat-history persistence, or a DI framework.
+
+Deliverable
+- Production-ready implementation at the `.pddrc` output path for `MemoryConfig_Kotlin.prompt`, with exact exported contract: `MemoryConfig values: backendBaseUrl, memoryDefaultEnabled=false, maxRetrievedCount=5, minimumRelevanceScore=0.70, maxCombinedTextCharacters=4000, stableAgentId=androiduse_assistant, connectTimeoutMs=2000, requestTimeoutMs=3000, maxRetries=1`.
+- Any narrowly necessary coordinated interface/call-site updates plus deterministic tests, preserving all unrelated behavior.
+
+Implementation assumptions (explicit)
+- The architecture and shared YAML are aligned: retrieval is bounded to 4000 combined characters and stableAgentId is androiduse_assistant.
+- Kotlin imports derive from architecture filepaths and package org.goldenpass.androiduse; generated code must verify existing local declarations and avoid duplicate types.
+- Prompt dependencies generate code and therefore are described as contracts, not included as nonexistent example files.
+</prompt>

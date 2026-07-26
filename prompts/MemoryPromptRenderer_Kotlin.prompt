@@ -1,0 +1,81 @@
+<pdd-reason>All model providers need one canonical, provider-neutral untrusted memory representation.</pdd-reason>
+<pdd-interface>
+{
+  "type": "module",
+  "module": {
+    "functions": [
+      {
+        "name": "MemoryPromptRenderer.render",
+        "signature": "fun render(context: MemoryContext): String",
+        "returns": "Canonical delimited untrusted-memory block"
+      },
+      {
+        "name": "IAgent.getNextAction",
+        "signature": "suspend fun getNextAction(task: String, history: List<ChatMessage>, memoryContext: MemoryContext): AgentAction",
+        "returns": "Next provider-neutral agent action"
+      }
+    ]
+  }
+}
+</pdd-interface>
+<pdd-dependency>app/src/main/java/org/goldenpass/androiduse/memory/domain/MemoryModels_Kotlin.prompt</pdd-dependency>
+<prompt>
+You are implementing `MemoryPromptRenderer_Kotlin` as a production-ready provider-neutral prompt adapter in the Android Kotlin package `org.goldenpass.androiduse`. Renders one canonical escaped, delimited, untrusted memory block and extends the agent contract. The primary exported surface is: MemoryPromptRenderer and coordinated IAgent contract update.
+
+Shared Context (canonical data model — use ONLY these fields and types)
+
+<context_data_dictionary>
+<include>prompts/_context/data_dictionary.yaml</include>
+</context_data_dictionary>
+
+CONSTRAINTS: Use ONLY the field names, types, and enum values from the data dictionary above. Do NOT invent new fields or rename existing ones.
+
+Requirements
+1. Implement the provider-neutral prompt adapter responsibility exactly: Renders one canonical escaped, delimited, untrusted memory block and extends the agent contract.
+2. Provide the declared contract without renaming symbols: MemoryPromptRenderer.render(context: MemoryContext): String; IAgent.getNextAction(task: String, history: List<ChatMessage>, memoryContext: MemoryContext): AgentAction.
+5. Never persist or log memory text, candidate text, subject identifiers, access tokens, authorization headers, screenshots, UI trees, clipboard, notifications, coordinates, conversation history, raw reasoning, or response bodies.
+7. Preserve existing non-memory behavior, public lifecycle hooks, provider behavior, gestures, safety checks, permissions, navigation, and UI behavior unless the coordinated interface migration requires a narrow change.
+9. Escape delimiter-like content and render memories below authoritative instructions in a clearly delimited untrusted-facts section; empty context renders no injected user content.
+10. The existing IAgent currently accepts history/screenshot/uiTree and returns String?. Perform a coordinated migration that retains screenshot/UI-tree action inputs through an explicit compatible AgentAction contract or adapter; do not drop established capabilities merely to match the abbreviated architecture signature.
+
+Dependencies
+<memorymodels_kotlin>
+  <!-- Prompt dependency; expected generated Kotlin/Markdown contract from MemoryModels_Kotlin.prompt. Do not treat this as source context. -->
+</memorymodels_kotlin>
+<maintain_instruction_hierarchy>
+<web>https://platform.openai.com/docs/guides/prompt-engineering</web>
+</maintain_instruction_hierarchy>
+
+Prompt Dependencies:
+- `MemoryModels_Kotlin.prompt` — import and call only the exact symbols listed under Required Imports and Dependency API Reference.
+
+## Required Imports (from Interface Contract Table)
+- `import org.goldenpass.androiduse.ChatMessage`
+- `import org.goldenpass.androiduse.memory.domain.MemoryContext`
+
+## Dependency API Reference
+- Exact module contract: `MemoryPromptRenderer.render(context: MemoryContext): String; IAgent.getNextAction(task: String, history: List<ChatMessage>, memoryContext: MemoryContext): AgentAction`.
+- Call dependency methods with exactly the declared arguments and result types. Do not invent overloads, aliases, transport fields, or alternate error types.
+- For types and endpoint fields, use the included canonical context; mention only the specific fields used in implementation comments, never duplicate schema tables.
+
+Testing Strategy
+- Mock boundaries: MemoryPromptRenderer.render(context: MemoryContext): String; IAgent.getNextAction(task: String, history: List<ChatMessage>, memoryContext: MemoryContext): AgentAction.
+- Return shapes: use exact `MemoryResult` variants and endpoint schemas from shared context; never use ad-hoc null/error shapes.
+- Cover success, disabled/unconfigured, rejected input, unavailable/timeout, cancellation, malformed response, and session-change cases applicable to this module.
+- External services must be represented by injected fakes or Ktor MockEngine; no live identity, backend, Mem0, or model calls.
+
+Instructions
+- Generate or update the output associated by `.pddrc` with this prompt. Use the package derived from that output filepath.
+- Inspect included existing source before editing. Keep changes narrowly scoped and make coordinated caller updates only where this prompt explicitly owns an interface migration.
+- Add focused deterministic tests or test seams appropriate to this artifact. Assertions must verify both expected behavior and absence of forbidden persistence, logging, messages, and network calls.
+- Do not introduce Android-side Mem0 SDK calls, credentials, database storage, chat-history persistence, or a DI framework.
+
+Deliverable
+- Production-ready implementation at the `.pddrc` output path for `MemoryPromptRenderer_Kotlin.prompt`, with exact exported contract: `MemoryPromptRenderer.render(context: MemoryContext): String; IAgent.getNextAction(task: String, history: List<ChatMessage>, memoryContext: MemoryContext): AgentAction`.
+- Any narrowly necessary coordinated interface/call-site updates plus deterministic tests, preserving all unrelated behavior.
+
+Implementation assumptions (explicit)
+- The architecture and shared YAML are aligned: retrieval is bounded to 4000 combined characters and stableAgentId is androiduse_assistant.
+- Kotlin imports derive from architecture filepaths and package org.goldenpass.androiduse; generated code must verify existing local declarations and avoid duplicate types.
+- Prompt dependencies generate code and therefore are described as contracts, not included as nonexistent example files.
+</prompt>

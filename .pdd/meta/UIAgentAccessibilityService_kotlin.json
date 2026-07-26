@@ -1,0 +1,15 @@
+{
+  "pdd_version": "0.0.309.dev71",
+  "timestamp": "2026-07-26T00:04:43.911019+00:00",
+  "command": "sync",
+  "prompt_hash": "966aca1f17255549443059272da1a734b03ba546eedc1f6412df0a4667e29d56",
+  "code_hash": "31b8f58f61f838da0f72109d33344afe1d246828323def81f9f99354273d1fb2",
+  "example_hash": null,
+  "test_hash": null,
+  "test_files": {},
+  "include_deps": {
+    "/tmp/pdd_job_ZWgoneMEEQT0uVLOUlUT_k8frucis/prompts/_context/data_dictionary.yaml": "89eb5a3f71989c83ddd3badc9fb048faf538d090a06a50ee6dddc63744810c3a",
+    "/tmp/pdd_job_ZWgoneMEEQT0uVLOUlUT_k8frucis/prompts/_context/integration_points.yaml": "4ae8be04e0e1162f18be7ad204a2646e98ed4bfcf6f6af415c79776af9dbacb7",
+    "/tmp/pdd_job_ZWgoneMEEQT0uVLOUlUT_k8frucis/app/src/main/java/org/goldenpass/androiduse/UIAgentAccessibilityService.kt": "31b8f58f61f838da0f72109d33344afe1d246828323def81f9f99354273d1fb2"
+  }
+}

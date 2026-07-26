@@ -1,0 +1,4 @@
+# Non-secret authenticated application-backend origin.
+# Example: https://memory-gateway.example.test
+# Never place a Mem0 workspace key or application access token here.
+MEMORY_BACKEND_BASE_URL=

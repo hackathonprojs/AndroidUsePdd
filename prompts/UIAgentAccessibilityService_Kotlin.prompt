@@ -1,0 +1,122 @@
+<pdd-reason>The AccessibilityService owns the exact start, successful done, and terminal cleanup boundaries.</pdd-reason>
+<pdd-interface>
+{
+  "type": "entrypoint",
+  "entrypoint": {
+    "runtime": "Android AccessibilityService",
+    "lifecycle": [
+      "onServiceConnected",
+      "onInterrupt",
+      "onDestroy"
+    ],
+    "terminalCleanup": "endRun for every terminal path"
+  }
+}
+</pdd-interface>
+<pdd-dependency>app/src/main/java/org/goldenpass/androiduse/memory/coordinator/DefaultMemoryCoordinator_Kotlin.prompt</pdd-dependency>
+<pdd-dependency>app/src/main/java/org/goldenpass/androiduse/memory/prompt/MemoryPromptRenderer_Kotlin.prompt</pdd-dependency>
+<pdd-dependency>app/src/main/java/org/goldenpass/androiduse/GeminiAgent_Kotlin.prompt</pdd-dependency>
+<pdd-dependency>app/src/main/java/org/goldenpass/androiduse/OpenAIAgent_Kotlin.prompt</pdd-dependency>
+<pdd-dependency>app/src/main/java/org/goldenpass/androiduse/AnthropicAgent_Kotlin.prompt</pdd-dependency>
+<pdd-dependency>app/src/main/java/org/goldenpass/androiduse/memory/MemoryComponent_Kotlin.prompt</pdd-dependency>
+<prompt>
+You are implementing `UIAgentAccessibilityService_Kotlin` as a production-ready Android AccessibilityService entry point in the Android Kotlin package `org.goldenpass.androiduse`. Integrates memory at exact task start, successful completion, and terminal cleanup boundaries. The primary exported surface is: UIAgentAccessibilityService existing lifecycle and agent loop.
+
+Shared Context (canonical data model — use ONLY these fields and types)
+
+<context_data_dictionary>
+<include>prompts/_context/data_dictionary.yaml</include>
+</context_data_dictionary>
+
+<context_integration_points>
+<include>prompts/_context/integration_points.yaml</include>
+</context_integration_points>
+
+CONSTRAINTS: Use ONLY the field names, types, and enum values from the data dictionary above. Do NOT invent new fields or rename existing ones.
+
+Requirements
+1. Implement the Android AccessibilityService entry point responsibility exactly: Integrates memory at exact task start, successful completion, and terminal cleanup boundaries.
+2. Provide the declared contract without renaming symbols: onServiceConnected; onInterrupt; onDestroy; beginRun once; pass one context; complete only when eligible; endRun on every terminal path.
+3. Use immutable domain values, constructor injection, structured concurrency, deterministic validation, and exhaustive outcome handling appropriate to Kotlin/Android.
+4. Fail open for assistant task execution: memory unavailability must never block, undo, or reinterpret a completed task. Reject invalid scope or policy input before network I/O.
+5. Never persist or log memory text, candidate text, subject identifiers, access tokens, authorization headers, screenshots, UI trees, clipboard, notifications, coordinates, conversation history, raw reasoning, or response bodies.
+6. Use canonical Kotlin camelCase domain names and exact snake_case JSON wire names from shared context; manual org.json DTO mapping is the only wire conversion boundary.
+7. Preserve existing non-memory behavior, public lifecycle hooks, provider behavior, gestures, safety checks, permissions, navigation, and UI behavior unless the coordinated interface migration requires a narrow change.
+8. Avoid introducing frameworks or dependencies. Reuse the repository's existing Android, Compose, coroutine, Ktor 2.3.12 OkHttp-engine, org.json, JUnit 4, and test patterns where applicable.
+9. Create one fresh task scope and call beginRun once before the first model call; reuse exactly one immutable MemoryContext for every step and provider.
+10. Construct candidates only from the original request and concise confirmed outcome. Write only on DONE or approved explicit remember intent. Cancellation, timeout, parsing/model errors, repeated action, max steps, interruption, and destruction never write.
+11. Centralize terminal cleanup so endRun executes exactly once on every terminal path, including onInterrupt/onDestroy, while preserving overlay, screenshot, gesture, voice, loop detection, max-step, and fallback behavior.
+
+Dependencies
+
+<existing_source>
+<include>app/src/main/java/org/goldenpass/androiduse/UIAgentAccessibilityService.kt</include>
+</existing_source>
+<defaultmemorycoordinator_kotlin>
+  <!-- Prompt dependency; expected generated Kotlin/Markdown contract from DefaultMemoryCoordinator_Kotlin.prompt. Do not treat this as source context. -->
+</defaultmemorycoordinator_kotlin>
+<memorypromptrenderer_kotlin>
+  <!-- Prompt dependency; expected generated Kotlin/Markdown contract from MemoryPromptRenderer_Kotlin.prompt. Do not treat this as source context. -->
+</memorypromptrenderer_kotlin>
+<geminiagent_kotlin>
+  <!-- Prompt dependency; expected generated Kotlin/Markdown contract from GeminiAgent_Kotlin.prompt. Do not treat this as source context. -->
+</geminiagent_kotlin>
+<openaiagent_kotlin>
+  <!-- Prompt dependency; expected generated Kotlin/Markdown contract from OpenAIAgent_Kotlin.prompt. Do not treat this as source context. -->
+</openaiagent_kotlin>
+<anthropicagent_kotlin>
+  <!-- Prompt dependency; expected generated Kotlin/Markdown contract from AnthropicAgent_Kotlin.prompt. Do not treat this as source context. -->
+</anthropicagent_kotlin>
+<memorycomponent_kotlin>
+  <!-- Prompt dependency; expected generated Kotlin/Markdown contract from MemoryComponent_Kotlin.prompt. Do not treat this as source context. -->
+</memorycomponent_kotlin>
+<respect_lifecycle>
+<web>https://developer.android.com/reference/android/accessibilityservice/AccessibilityService</web>
+</respect_lifecycle>
+<keep_network_work_lifecycle_safe>
+<web>https://developer.android.com/kotlin/coroutines</web>
+</keep_network_work_lifecycle_safe>
+
+Prompt Dependencies:
+- `DefaultMemoryCoordinator_Kotlin.prompt` — import and call only the exact symbols listed under Required Imports and Dependency API Reference.
+- `MemoryPromptRenderer_Kotlin.prompt` — import and call only the exact symbols listed under Required Imports and Dependency API Reference.
+- `GeminiAgent_Kotlin.prompt` — import and call only the exact symbols listed under Required Imports and Dependency API Reference.
+- `OpenAIAgent_Kotlin.prompt` — import and call only the exact symbols listed under Required Imports and Dependency API Reference.
+- `AnthropicAgent_Kotlin.prompt` — import and call only the exact symbols listed under Required Imports and Dependency API Reference.
+- `MemoryComponent_Kotlin.prompt` — import and call only the exact symbols listed under Required Imports and Dependency API Reference.
+
+## Required Imports (from Interface Contract Table)
+- `import org.goldenpass.androiduse.memory.MemoryComponent`
+- `import org.goldenpass.androiduse.memory.domain.MemoryContext`
+- `import org.goldenpass.androiduse.memory.domain.MemoryCoordinator`
+
+## Dependency API Reference
+- Exact module contract: `onServiceConnected; onInterrupt; onDestroy; beginRun once; pass one context; complete only when eligible; endRun on every terminal path`.
+- Call dependency methods with exactly the declared arguments and result types. Do not invent overloads, aliases, transport fields, or alternate error types.
+- For types and endpoint fields, use the included canonical context; mention only the specific fields used in implementation comments, never duplicate schema tables.
+
+Testing Strategy
+- Mock boundaries: onServiceConnected; onInterrupt; onDestroy; beginRun once; pass one context; complete only when eligible; endRun on every terminal path.
+- Return shapes: use exact `MemoryResult` variants and endpoint schemas from shared context; never use ad-hoc null/error shapes.
+- Cover success, disabled/unconfigured, rejected input, unavailable/timeout, cancellation, malformed response, and session-change cases applicable to this module.
+- External services must be represented by injected fakes or Ktor MockEngine; no live identity, backend, Mem0, or model calls.
+
+Instructions
+- Generate or update the output associated by `.pddrc` with this prompt. Use the package derived from that output filepath.
+- Inspect included existing source before editing. Keep changes narrowly scoped and make coordinated caller updates only where this prompt explicitly owns an interface migration.
+- Validate all untrusted values at their boundary; normalize only where policy explicitly permits it. Never use caller-provided identity as authority.
+- Keep blocking/network work off the main thread and propagate coroutine cancellation. Do not catch `CancellationException` as an ordinary unavailable failure.
+- Redact errors into allowlisted categories. Telemetry may contain only operation, status, latency, optional count, and sanitized category.
+- Add focused deterministic tests or test seams appropriate to this artifact. Assertions must verify both expected behavior and absence of forbidden persistence, logging, messages, and network calls.
+- Do not introduce Android-side Mem0 SDK calls, credentials, database storage, chat-history persistence, or a DI framework.
+
+Deliverable
+- Production-ready implementation at the `.pddrc` output path for `UIAgentAccessibilityService_Kotlin.prompt`, with exact exported contract: `onServiceConnected; onInterrupt; onDestroy; beginRun once; pass one context; complete only when eligible; endRun on every terminal path`.
+- Any narrowly necessary coordinated interface/call-site updates plus deterministic tests, preserving all unrelated behavior.
+
+Implementation assumptions (explicit)
+- The architecture and shared YAML are aligned: retrieval is bounded to 4000 combined characters and stableAgentId is androiduse_assistant.
+- Kotlin imports derive from architecture filepaths and package org.goldenpass.androiduse; generated code must verify existing local declarations and avoid duplicate types.
+- Prompt dependencies generate code and therefore are described as contracts, not included as nonexistent example files.
+- The included existing source is authoritative for behavior that the architecture does not explicitly replace; migrate interfaces coherently across IAgent, providers, and service call sites.
+</prompt>

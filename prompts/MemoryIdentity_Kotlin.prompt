@@ -1,0 +1,93 @@
+<pdd-reason>Every operation needs a validated scope derived from an application session rather than caller authority.</pdd-reason>
+<pdd-interface>
+{
+  "type": "module",
+  "module": {
+    "functions": [
+      {
+        "name": "SessionProvider.currentSession",
+        "signature": "fun currentSession(): AppSession?",
+        "returns": "Authenticated application session or null"
+      },
+      {
+        "name": "MemoryScopeFactory.newTaskScope",
+        "signature": "fun newTaskScope(): MemoryScope?",
+        "returns": "Session-bound scope with fresh UUID"
+      },
+      {
+        "name": "ScopeValidator.validate",
+        "signature": "fun validate(scope: MemoryScope, session: AppSession): MemoryResult<Unit>",
+        "returns": "Success or Rejected before network I/O"
+      }
+    ]
+  }
+}
+</pdd-interface>
+<pdd-dependency>app/src/main/java/org/goldenpass/androiduse/memory/domain/MemoryModels_Kotlin.prompt</pdd-dependency>
+<prompt>
+You are implementing `MemoryIdentity_Kotlin` as a production-ready identity module in the Android Kotlin package `org.goldenpass.androiduse`. Derives every memory scope from the authenticated application session and validates it before I/O. The primary exported surface is: AppSession, SessionProvider, NoSessionProvider, MemoryScopeFactory, ScopeValidator.
+
+Shared Context (canonical data model — use ONLY these fields and types)
+
+<context_data_dictionary>
+<include>prompts/_context/data_dictionary.yaml</include>
+</context_data_dictionary>
+
+CONSTRAINTS: Use ONLY the field names, types, and enum values from the data dictionary above. Do NOT invent new fields or rename existing ones.
+
+Requirements
+1. Implement the identity module responsibility exactly: Derives every memory scope from the authenticated application session and validates it before I/O.
+2. Provide the declared contract without renaming symbols: SessionProvider.currentSession(): AppSession?; MemoryScopeFactory.newTaskScope(): MemoryScope?; ScopeValidator.validate(scope: MemoryScope, session: AppSession): MemoryResult<Unit>.
+3. Use immutable domain values, constructor injection, structured concurrency, deterministic validation, and exhaustive outcome handling appropriate to Kotlin/Android.
+4. Fail open for assistant task execution: memory unavailability must never block, undo, or reinterpret a completed task. Reject invalid scope or policy input before network I/O.
+5. Never persist or log memory text, candidate text, subject identifiers, access tokens, authorization headers, screenshots, UI trees, clipboard, notifications, coordinates, conversation history, raw reasoning, or response bodies.
+6. Use canonical Kotlin camelCase domain names and exact snake_case JSON wire names from shared context; manual org.json DTO mapping is the only wire conversion boundary.
+7. Preserve existing non-memory behavior, public lifecycle hooks, provider behavior, gestures, safety checks, permissions, navigation, and UI behavior unless the coordinated interface migration requires a narrow change.
+8. Avoid introducing frameworks or dependencies. Reuse the repository's existing Android, Compose, coroutine, Ktor 2.3.12 OkHttp-engine, org.json, JUnit 4, and test patterns where applicable.
+9. Auth testability: inject SessionProvider/token-verification boundaries so tests never call real identity services.
+10. Handle missing, expired, invalid, revoked, or insufficient-scope session tokens and network failures. OAuth issuance/refresh/revocation and CSRF state validation belong to the application session provider/backend; do not invent an OAuth flow in this Android memory module.
+
+Dependencies
+<memorymodels_kotlin>
+  <!-- Prompt dependency; expected generated Kotlin/Markdown contract from MemoryModels_Kotlin.prompt. Do not treat this as source context. -->
+</memorymodels_kotlin>
+<apply_least_privilege_and_safe_credential_handling>
+<web>https://developer.android.com/privacy-and-security/security-best-practices</web>
+</apply_least_privilege_and_safe_credential_handling>
+
+Prompt Dependencies:
+- `MemoryModels_Kotlin.prompt` — import and call only the exact symbols listed under Required Imports and Dependency API Reference.
+
+## Required Imports (from Interface Contract Table)
+- `import org.goldenpass.androiduse.memory.domain.MemoryResult`
+- `import org.goldenpass.androiduse.memory.domain.MemoryScope`
+
+## Dependency API Reference
+- Exact module contract: `SessionProvider.currentSession(): AppSession?; MemoryScopeFactory.newTaskScope(): MemoryScope?; ScopeValidator.validate(scope: MemoryScope, session: AppSession): MemoryResult<Unit>`.
+- Call dependency methods with exactly the declared arguments and result types. Do not invent overloads, aliases, transport fields, or alternate error types.
+- For types and endpoint fields, use the included canonical context; mention only the specific fields used in implementation comments, never duplicate schema tables.
+
+Testing Strategy
+- Mock boundaries: SessionProvider.currentSession(): AppSession?; MemoryScopeFactory.newTaskScope(): MemoryScope?; ScopeValidator.validate(scope: MemoryScope, session: AppSession): MemoryResult<Unit>.
+- Return shapes: use exact `MemoryResult` variants and endpoint schemas from shared context; never use ad-hoc null/error shapes.
+- Cover success, disabled/unconfigured, rejected input, unavailable/timeout, cancellation, malformed response, and session-change cases applicable to this module.
+- External services must be represented by injected fakes or Ktor MockEngine; no live identity, backend, Mem0, or model calls.
+
+Instructions
+- Generate or update the output associated by `.pddrc` with this prompt. Use the package derived from that output filepath.
+- Inspect included existing source before editing. Keep changes narrowly scoped and make coordinated caller updates only where this prompt explicitly owns an interface migration.
+- Validate all untrusted values at their boundary; normalize only where policy explicitly permits it. Never use caller-provided identity as authority.
+- Keep blocking/network work off the main thread and propagate coroutine cancellation. Do not catch `CancellationException` as an ordinary unavailable failure.
+- Redact errors into allowlisted categories. Telemetry may contain only operation, status, latency, optional count, and sanitized category.
+- Add focused deterministic tests or test seams appropriate to this artifact. Assertions must verify both expected behavior and absence of forbidden persistence, logging, messages, and network calls.
+- Do not introduce Android-side Mem0 SDK calls, credentials, database storage, chat-history persistence, or a DI framework.
+
+Deliverable
+- Production-ready implementation at the `.pddrc` output path for `MemoryIdentity_Kotlin.prompt`, with exact exported contract: `SessionProvider.currentSession(): AppSession?; MemoryScopeFactory.newTaskScope(): MemoryScope?; ScopeValidator.validate(scope: MemoryScope, session: AppSession): MemoryResult<Unit>`.
+- Any narrowly necessary coordinated interface/call-site updates plus deterministic tests, preserving all unrelated behavior.
+
+Implementation assumptions (explicit)
+- The architecture and shared YAML are aligned: retrieval is bounded to 4000 combined characters and stableAgentId is androiduse_assistant.
+- Kotlin imports derive from architecture filepaths and package org.goldenpass.androiduse; generated code must verify existing local declarations and avoid duplicate types.
+- Prompt dependencies generate code and therefore are described as contracts, not included as nonexistent example files.
+</prompt>

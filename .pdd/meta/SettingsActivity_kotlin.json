@@ -1,0 +1,15 @@
+{
+  "pdd_version": "0.0.309.dev71",
+  "timestamp": "2026-07-26T00:04:43.767872+00:00",
+  "command": "sync",
+  "prompt_hash": "70f0fa68309d5c0ae51edbe1de21278cc9d0940908d7069cb6340056070536ad",
+  "code_hash": "f1c4fd940f3d78aaa6e0632b829ae9ee40eb2843052a332597bb56004da66a7b",
+  "example_hash": null,
+  "test_hash": null,
+  "test_files": {},
+  "include_deps": {
+    "/tmp/pdd_job_ZWgoneMEEQT0uVLOUlUT_k8frucis/prompts/_context/data_dictionary.yaml": "89eb5a3f71989c83ddd3badc9fb048faf538d090a06a50ee6dddc63744810c3a",
+    "/tmp/pdd_job_ZWgoneMEEQT0uVLOUlUT_k8frucis/prompts/_context/integration_points.yaml": "4ae8be04e0e1162f18be7ad204a2646e98ed4bfcf6f6af415c79776af9dbacb7",
+    "/tmp/pdd_job_ZWgoneMEEQT0uVLOUlUT_k8frucis/app/src/main/java/org/goldenpass/androiduse/SettingsActivity.kt": "f1c4fd940f3d78aaa6e0632b829ae9ee40eb2843052a332597bb56004da66a7b"
+  }
+}

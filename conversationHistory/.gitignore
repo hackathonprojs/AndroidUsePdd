@@ -1,0 +1,18 @@
+# Android/Gradle generated state
+.gradle/
+build/
+**/build/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# IDE and OS state
+.idea/
+*.iml
+.DS_Store
+
+# PDD runtime state; keep portable fingerprint metadata
+.pdd/
+!.pdd/meta/
