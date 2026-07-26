@@ -1,0 +1,14 @@
+{
+  "pdd_version": "0.0.309.dev71",
+  "timestamp": "2026-07-26T00:04:41.285555+00:00",
+  "command": "sync",
+  "prompt_hash": "31c78a662a242d5dc9daad3610b7722d31b864289ba9a49896bc92eac97f60e1",
+  "code_hash": "00f043658534efc49c56a10b0b8750d91a06df97481593d657f388c20a42f607",
+  "example_hash": null,
+  "test_hash": null,
+  "test_files": {},
+  "include_deps": {
+    "/tmp/pdd_job_ZWgoneMEEQT0uVLOUlUT_k8frucis/prompts/_context/data_dictionary.yaml": "89eb5a3f71989c83ddd3badc9fb048faf538d090a06a50ee6dddc63744810c3a",
+    "/tmp/pdd_job_ZWgoneMEEQT0uVLOUlUT_k8frucis/app/src/main/java/org/goldenpass/androiduse/AnthropicAgent.kt": "00f043658534efc49c56a10b0b8750d91a06df97481593d657f388c20a42f607"
+  }
+}

@@ -1,0 +1,1044 @@
+[
+  {
+    "reason": "All memory features require transport-free, provider-neutral contracts and immutable values.",
+    "description": "Defines MemoryScope, MemoryCandidate, RetrievedMemory, MemoryContext, MemoryResult including Pending, MemoryGateway, and MemoryCoordinator. Domain APIs accept no Android screen objects, chat history, provider SDK objects, or transport DTOs.",
+    "dependencies": [],
+    "priority": 1,
+    "filename": "app/src/main/java/org/goldenpass/androiduse/memory/domain/MemoryModels_Kotlin.prompt",
+    "filepath": "app/src/main/java/org/goldenpass/androiduse/memory/domain/MemoryModels.kt",
+    "tags": [
+      "android",
+      "memory",
+      "domain"
+    ],
+    "context_urls": [
+      {
+        "url": "https://kotlinlang.org/docs/sealed-classes.html",
+        "purpose": "Model exhaustive MemoryResult outcomes."
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "MemoryGateway.search",
+            "signature": "suspend fun search(query: String, scope: MemoryScope): MemoryResult<List<RetrievedMemory>>",
+            "returns": "Scoped search result"
+          },
+          {
+            "name": "MemoryGateway.add",
+            "signature": "suspend fun add(candidate: MemoryCandidate, scope: MemoryScope): MemoryResult<String>",
+            "returns": "Confirmed memory ID, pending operation, or failure"
+          },
+          {
+            "name": "MemoryGateway.list",
+            "signature": "suspend fun list(scope: MemoryScope): MemoryResult<List<RetrievedMemory>>",
+            "returns": "Scoped memory list"
+          },
+          {
+            "name": "MemoryGateway.delete",
+            "signature": "suspend fun delete(memoryId: String, scope: MemoryScope): MemoryResult<Unit>",
+            "returns": "Scoped delete result"
+          },
+          {
+            "name": "MemoryGateway.deleteAll",
+            "signature": "suspend fun deleteAll(scope: MemoryScope): MemoryResult<Unit>",
+            "returns": "Confirmed scoped delete-all result"
+          },
+          {
+            "name": "MemoryCoordinator.beginRun",
+            "signature": "suspend fun beginRun(task: String, scope: MemoryScope): MemoryContext",
+            "returns": "Bounded fail-open context"
+          },
+          {
+            "name": "MemoryCoordinator.completeRun",
+            "signature": "suspend fun completeRun(candidate: MemoryCandidate, scope: MemoryScope): MemoryResult<String>",
+            "returns": "Idempotent write result"
+          },
+          {
+            "name": "MemoryCoordinator.endRun",
+            "signature": "fun endRun(runId: String)",
+            "returns": "Unit",
+            "sideEffects": "Clears RAM-only run state"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "Memory failures must be observable without exposing private content or credentials.",
+    "description": "Defines MemoryTelemetry plus no-op and redacted Logcat implementations. Only operation, status, latency, result count, and sanitized failure category are representable; raw text, identifiers, tokens, headers, device content, and response bodies are excluded.",
+    "dependencies": [],
+    "priority": 2,
+    "filename": "app/src/main/java/org/goldenpass/androiduse/memory/telemetry/MemoryTelemetry_Kotlin.prompt",
+    "filepath": "app/src/main/java/org/goldenpass/androiduse/memory/telemetry/MemoryTelemetry.kt",
+    "tags": [
+      "android",
+      "memory",
+      "observability"
+    ],
+    "context_urls": [
+      {
+        "url": "https://developer.android.com/privacy-and-security/risks/log-info-disclosure",
+        "purpose": "Avoid sensitive information disclosure through Logcat."
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "MemoryTelemetry.record",
+            "signature": "fun record(operation: MemoryOperation, status: MemoryStatus, latencyMs: Long, resultCount: Int?, failureCategory: MemoryFailureCategory?)",
+            "returns": "Unit",
+            "sideEffects": "Emits allowlisted structured telemetry"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "Network and retrieval behavior needs centralized safe defaults without Android-side Mem0 secrets.",
+    "description": "Defines MemoryConfig and BuildConfig wiring for MEMORY_BACKEND_BASE_URL only. Uses pinned dependencies, Ktor 2.3.12 with the existing OkHttp engine and org.json; defaults are disabled, 5 results, score 0.70, 4000 characters, 2000 ms connect timeout, 3000 ms request timeout, one retry, and stable agent ID androiduse_assistant. No Mem0 key is accepted.",
+    "dependencies": [],
+    "priority": 3,
+    "filename": "app/src/main/java/org/goldenpass/androiduse/memory/config/MemoryConfig_Kotlin.prompt",
+    "filepath": "app/src/main/java/org/goldenpass/androiduse/memory/config/MemoryConfig.kt",
+    "tags": [
+      "android",
+      "memory",
+      "config"
+    ],
+    "context_urls": [
+      {
+        "url": "https://developer.android.com/build/gradle-tips#share-custom-fields-and-resource-values-with-your-app-code",
+        "purpose": "Configure a non-secret backend URL through BuildConfig."
+      },
+      {
+        "url": "https://ktor.io/docs/client-create-and-configure.html",
+        "purpose": "Configure and reuse one Ktor HttpClient."
+      }
+    ],
+    "interface": {
+      "type": "config",
+      "config": {
+        "keys": [
+          {
+            "name": "MEMORY_BACKEND_BASE_URL",
+            "type": "String",
+            "default": "",
+            "required": false,
+            "source": "file"
+          },
+          {
+            "name": "memoryDefaultEnabled",
+            "type": "Boolean",
+            "default": false,
+            "required": true,
+            "source": "file"
+          },
+          {
+            "name": "maxRetrievedCount",
+            "type": "Int",
+            "default": 5,
+            "required": true,
+            "source": "file"
+          },
+          {
+            "name": "minimumRelevanceScore",
+            "type": "Double",
+            "default": 0.7,
+            "required": true,
+            "source": "file"
+          },
+          {
+            "name": "maxCombinedTextCharacters",
+            "type": "Int",
+            "default": 4000,
+            "required": true,
+            "source": "file"
+          },
+          {
+            "name": "stableAgentId",
+            "type": "String",
+            "default": "androiduse_assistant",
+            "required": true,
+            "source": "file"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "Users need a durable off-by-default switch while memory content remains remote and transient on-device.",
+    "description": "Stores only memory_enabled in a dedicated private SharedPreferences file. Disabling prevents future task search/add calls but does not claim deletion; list and delete management remain available. No memory text, identity, token, or run state is persisted.",
+    "dependencies": [
+      "app/src/main/java/org/goldenpass/androiduse/memory/config/MemoryConfig_Kotlin.prompt"
+    ],
+    "priority": 4,
+    "filename": "app/src/main/java/org/goldenpass/androiduse/memory/settings/MemorySettingsRepository_Kotlin.prompt",
+    "filepath": "app/src/main/java/org/goldenpass/androiduse/memory/settings/MemorySettingsRepository.kt",
+    "tags": [
+      "android",
+      "memory",
+      "settings"
+    ],
+    "context_urls": [
+      {
+        "url": "https://developer.android.com/training/data-storage/shared-preferences",
+        "purpose": "Use app-private SharedPreferences for the single enablement boolean."
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "isEnabled",
+            "signature": "fun isEnabled(): Boolean",
+            "returns": "Current task-time memory setting"
+          },
+          {
+            "name": "setEnabled",
+            "signature": "fun setEnabled(enabled: Boolean)",
+            "returns": "Unit",
+            "sideEffects": "Persists only memory_enabled"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "Every operation needs a validated scope derived from an application session rather than caller authority.",
+    "description": "Defines AppSession, SessionProvider.currentSession(), no-session default, MemoryScopeFactory, and ScopeValidator. It uses the session pseudonymous subject and backend access token, creates fresh UUID task/management run IDs, and prevents caller-provided user IDs from overriding session identity.",
+    "dependencies": [
+      "app/src/main/java/org/goldenpass/androiduse/memory/domain/MemoryModels_Kotlin.prompt"
+    ],
+    "priority": 5,
+    "filename": "app/src/main/java/org/goldenpass/androiduse/memory/identity/MemoryIdentity_Kotlin.prompt",
+    "filepath": "app/src/main/java/org/goldenpass/androiduse/memory/identity/MemoryIdentity.kt",
+    "tags": [
+      "android",
+      "memory",
+      "auth"
+    ],
+    "context_urls": [
+      {
+        "url": "https://developer.android.com/privacy-and-security/security-best-practices",
+        "purpose": "Apply least privilege and safe credential handling."
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "SessionProvider.currentSession",
+            "signature": "fun currentSession(): AppSession?",
+            "returns": "Authenticated application session or null"
+          },
+          {
+            "name": "MemoryScopeFactory.newTaskScope",
+            "signature": "fun newTaskScope(): MemoryScope?",
+            "returns": "Session-bound scope with fresh UUID"
+          },
+          {
+            "name": "ScopeValidator.validate",
+            "signature": "fun validate(scope: MemoryScope, session: AppSession): MemoryResult<Unit>",
+            "returns": "Success or Rejected before network I/O"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "Privacy, eligibility, isolation, and bounded retrieval rules must be deterministic and shared.",
+    "description": "Implements MemoryPolicy candidate validation, explicit-intent classification, terminal eligibility, metadata allowlisting, foreign/malformed/expired result rejection, score filtering, deduplication, sorting, count and combined-character bounds. It never receives screenshots, node trees, conversationHistory, clipboard, notifications, coordinates, or raw reasoning.",
+    "dependencies": [
+      "app/src/main/java/org/goldenpass/androiduse/memory/domain/MemoryModels_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/config/MemoryConfig_Kotlin.prompt"
+    ],
+    "priority": 6,
+    "filename": "app/src/main/java/org/goldenpass/androiduse/memory/policy/DefaultMemoryPolicy_Kotlin.prompt",
+    "filepath": "app/src/main/java/org/goldenpass/androiduse/memory/policy/DefaultMemoryPolicy.kt",
+    "tags": [
+      "android",
+      "memory",
+      "privacy",
+      "security"
+    ],
+    "context_urls": [
+      {
+        "url": "https://docs.mem0.ai/core-concepts/memory-operations/search",
+        "purpose": "Understand server-side semantic search scores and limits."
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "validateCandidate",
+            "signature": "fun validateCandidate(candidate: MemoryCandidate, terminalReason: TerminalReason): MemoryResult<MemoryCandidate>",
+            "returns": "Sanitized eligible candidate or rejection"
+          },
+          {
+            "name": "boundRetrieved",
+            "signature": "fun boundRetrieved(results: List<RetrievedMemory>, scope: MemoryScope): MemoryContext",
+            "returns": "Safe bounded untrusted context"
+          },
+          {
+            "name": "classifyExplicitMemoryIntent",
+            "signature": "fun classifyExplicitMemoryIntent(userRequest: String): ExplicitMemoryIntent",
+            "returns": "Remember, do-not-remember, forget, or none"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "Android must consume the authenticated application backend contract without direct Mem0 access.",
+    "description": "Implements BackendMemoryGateway and no-op gateway with separate org.json DTO parsing over one reused Ktor 2.3.12 HttpClient using the existing OkHttp engine. Applies session bearer authentication, local scope checks, short timeouts, one bounded safe retry, idempotency keys, pending write status, redacted errors, and fail-open mappings. The backend derives user identity from the token.",
+    "dependencies": [
+      "app/src/main/java/org/goldenpass/androiduse/memory/domain/MemoryModels_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/telemetry/MemoryTelemetry_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/config/MemoryConfig_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/identity/MemoryIdentity_Kotlin.prompt"
+    ],
+    "priority": 7,
+    "filename": "app/src/main/java/org/goldenpass/androiduse/memory/transport/BackendMemoryGateway_Kotlin.prompt",
+    "filepath": "app/src/main/java/org/goldenpass/androiduse/memory/transport/BackendMemoryGateway.kt",
+    "tags": [
+      "android",
+      "memory",
+      "api",
+      "auth"
+    ],
+    "context_urls": [
+      {
+        "url": "https://ktor.io/docs/client-requests.html",
+        "purpose": "Build suspending authenticated backend requests."
+      },
+      {
+        "url": "https://ktor.io/docs/client-timeout.html",
+        "purpose": "Apply short connect and request timeouts."
+      },
+      {
+        "url": "https://ktor.io/docs/client-request-retry.html",
+        "purpose": "Bound retries to safe or idempotent operations."
+      },
+      {
+        "url": "https://developer.android.com/reference/org/json/package-summary",
+        "purpose": "Parse purpose-built transport JSON without adding a serializer."
+      },
+      {
+        "url": "https://docs.mem0.ai/api-reference/memory/add-memories",
+        "purpose": "Model backend-wrapped asynchronous memory writes without exposing Mem0 credentials."
+      }
+    ],
+    "interface": {
+      "type": "api",
+      "api": {
+        "endpoints": [
+          {
+            "method": "POST",
+            "path": "/v1/memories/search",
+            "auth": "application bearer session",
+            "requestSchema": "{agent_id,run_id,query,limit,minimum_score}",
+            "responseSchema": "{memories:[RetrievedMemoryDto]}"
+          },
+          {
+            "method": "POST",
+            "path": "/v1/memories",
+            "auth": "application bearer session and Idempotency-Key",
+            "requestSchema": "{agent_id,run_id,user_text,outcome?,explicit_request,metadata}",
+            "responseSchema": "201 {memory_id,status} or 202 {operation_id,status}"
+          },
+          {
+            "method": "GET",
+            "path": "/v1/memories",
+            "auth": "application bearer session",
+            "responseSchema": "{memories:[RetrievedMemoryDto]}"
+          },
+          {
+            "method": "DELETE",
+            "path": "/v1/memories/{memoryId}",
+            "auth": "application bearer session",
+            "responseSchema": "204"
+          },
+          {
+            "method": "DELETE",
+            "path": "/v1/memories",
+            "auth": "application bearer session",
+            "requestSchema": "{confirmation:true}",
+            "responseSchema": "204"
+          },
+          {
+            "method": "GET",
+            "path": "/v1/memory-writes/{operationId}",
+            "auth": "application bearer session",
+            "responseSchema": "{status,memory_id?}"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "Retrieve-once caching and successful-only idempotent writes require a concurrency-safe run coordinator.",
+    "description": "Implements MemoryCoordinator with RAM-only per-run state, enablement and session gates, retrieve-once caching, fail-open empty contexts, candidate policy enforcement, at-most-one logical completion write, observable Pending results, and terminal cleanup. It never blocks or reverts a completed assistant task.",
+    "dependencies": [
+      "app/src/main/java/org/goldenpass/androiduse/memory/domain/MemoryModels_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/telemetry/MemoryTelemetry_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/settings/MemorySettingsRepository_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/identity/MemoryIdentity_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/policy/DefaultMemoryPolicy_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/transport/BackendMemoryGateway_Kotlin.prompt"
+    ],
+    "priority": 8,
+    "filename": "app/src/main/java/org/goldenpass/androiduse/memory/coordinator/DefaultMemoryCoordinator_Kotlin.prompt",
+    "filepath": "app/src/main/java/org/goldenpass/androiduse/memory/coordinator/DefaultMemoryCoordinator.kt",
+    "tags": [
+      "android",
+      "memory",
+      "orchestration"
+    ],
+    "context_urls": [
+      {
+        "url": "https://developer.android.com/kotlin/coroutines",
+        "purpose": "Keep suspending work structured and off the main thread."
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "beginRun",
+            "signature": "override suspend fun beginRun(task: String, scope: MemoryScope): MemoryContext",
+            "returns": "Cached bounded context or empty context"
+          },
+          {
+            "name": "completeRun",
+            "signature": "override suspend fun completeRun(candidate: MemoryCandidate, scope: MemoryScope): MemoryResult<String>",
+            "returns": "At-most-once write result"
+          },
+          {
+            "name": "endRun",
+            "signature": "override fun endRun(runId: String)",
+            "returns": "Unit",
+            "sideEffects": "Erases cached run context and guards"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "All model providers need one canonical, provider-neutral untrusted memory representation.",
+    "description": "Extends IAgent with structured MemoryContext and defines MemoryPromptRenderer. It renders an escaped, delimited untrusted-facts section below authoritative instructions, never adds a ChatMessage, and preserves confirmation, safety, permission, and current-task precedence.",
+    "dependencies": [
+      "app/src/main/java/org/goldenpass/androiduse/memory/domain/MemoryModels_Kotlin.prompt"
+    ],
+    "priority": 9,
+    "filename": "app/src/main/java/org/goldenpass/androiduse/memory/prompt/MemoryPromptRenderer_Kotlin.prompt",
+    "filepath": "app/src/main/java/org/goldenpass/androiduse/memory/prompt/MemoryPromptRenderer.kt",
+    "tags": [
+      "android",
+      "memory",
+      "ai"
+    ],
+    "context_urls": [
+      {
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering",
+        "purpose": "Maintain clear instruction hierarchy and delimit untrusted context."
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "MemoryPromptRenderer.render",
+            "signature": "fun render(context: MemoryContext): String",
+            "returns": "Canonical delimited untrusted-memory block"
+          },
+          {
+            "name": "IAgent.getNextAction",
+            "signature": "suspend fun getNextAction(task: String, history: List<ChatMessage>, memoryContext: MemoryContext): AgentAction",
+            "returns": "Next provider-neutral agent action"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "Gemini requests must receive the shared memory context without changing message authorship or agent behavior.",
+    "description": "Updates GeminiAgent request construction to use MemoryPromptRenderer in higher-priority prompt context. It does not synthesize a user message and leaves screenshots, action schema, safety, gestures, and step behavior unchanged.",
+    "dependencies": [
+      "app/src/main/java/org/goldenpass/androiduse/memory/prompt/MemoryPromptRenderer_Kotlin.prompt"
+    ],
+    "priority": 10,
+    "filename": "app/src/main/java/org/goldenpass/androiduse/GeminiAgent_Kotlin.prompt",
+    "filepath": "app/src/main/java/org/goldenpass/androiduse/GeminiAgent.kt",
+    "tags": [
+      "android",
+      "memory",
+      "ai",
+      "gemini"
+    ],
+    "context_urls": [
+      {
+        "url": "https://ai.google.dev/gemini-api/docs/system-instructions",
+        "purpose": "Place contextual guidance outside user-authored chat history."
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "getNextAction",
+            "signature": "override suspend fun getNextAction(task: String, history: List<ChatMessage>, memoryContext: MemoryContext): AgentAction",
+            "returns": "Gemini-derived action"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "OpenAI requests must receive the same structured memory contract as every other provider.",
+    "description": "Updates OpenAIAgent to render identical delimited untrusted memory outside user-authored history while preserving its existing action and model behavior.",
+    "dependencies": [
+      "app/src/main/java/org/goldenpass/androiduse/memory/prompt/MemoryPromptRenderer_Kotlin.prompt"
+    ],
+    "priority": 11,
+    "filename": "app/src/main/java/org/goldenpass/androiduse/OpenAIAgent_Kotlin.prompt",
+    "filepath": "app/src/main/java/org/goldenpass/androiduse/OpenAIAgent.kt",
+    "tags": [
+      "android",
+      "memory",
+      "ai",
+      "openai"
+    ],
+    "context_urls": [
+      {
+        "url": "https://platform.openai.com/docs/guides/text?api-mode=responses#message-roles-and-instruction-following",
+        "purpose": "Preserve instruction roles instead of presenting memory as user content."
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "getNextAction",
+            "signature": "override suspend fun getNextAction(task: String, history: List<ChatMessage>, memoryContext: MemoryContext): AgentAction",
+            "returns": "OpenAI-derived action"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "Anthropic requests must receive provider-parity memory context without a user-message injection.",
+    "description": "Updates AnthropicAgent to use the canonical renderer in higher-level prompt context, preserving existing tools, actions, safety, and chat history.",
+    "dependencies": [
+      "app/src/main/java/org/goldenpass/androiduse/memory/prompt/MemoryPromptRenderer_Kotlin.prompt"
+    ],
+    "priority": 12,
+    "filename": "app/src/main/java/org/goldenpass/androiduse/AnthropicAgent_Kotlin.prompt",
+    "filepath": "app/src/main/java/org/goldenpass/androiduse/AnthropicAgent.kt",
+    "tags": [
+      "android",
+      "memory",
+      "ai",
+      "anthropic"
+    ],
+    "context_urls": [
+      {
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/system-prompts",
+        "purpose": "Keep untrusted context separate from user-authored messages."
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "getNextAction",
+            "signature": "override suspend fun getNextAction(task: String, history: List<ChatMessage>, memoryContext: MemoryContext): AgentAction",
+            "returns": "Anthropic-derived action"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "Memory management needs authenticated state handling independent of task-time enablement.",
+    "description": "Implements state for list, delete-one, and explicit confirmed delete-all. Every operation gets a fresh management scope, rejects stale or foreign-session responses, remains available when task memory is disabled, and exposes Disabled, Loading, Empty, Content, Unavailable, Error, Deleting, and confirmation states.",
+    "dependencies": [
+      "app/src/main/java/org/goldenpass/androiduse/memory/domain/MemoryModels_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/settings/MemorySettingsRepository_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/identity/MemoryIdentity_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/transport/BackendMemoryGateway_Kotlin.prompt"
+    ],
+    "priority": 13,
+    "filename": "app/src/main/java/org/goldenpass/androiduse/memory/settings/MemoryManagementViewModel_Kotlin.prompt",
+    "filepath": "app/src/main/java/org/goldenpass/androiduse/memory/settings/MemoryManagementViewModel.kt",
+    "tags": [
+      "android",
+      "memory",
+      "settings",
+      "auth"
+    ],
+    "context_urls": [
+      {
+        "url": "https://developer.android.com/topic/architecture/ui-layer/stateholders",
+        "purpose": "Model hoisted UI state and lifecycle-aware operations."
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "loadMemories",
+            "signature": "fun loadMemories()",
+            "returns": "Unit"
+          },
+          {
+            "name": "deleteMemory",
+            "signature": "fun deleteMemory(memoryId: String)",
+            "returns": "Unit"
+          },
+          {
+            "name": "requestDeleteAll",
+            "signature": "fun requestDeleteAll()",
+            "returns": "Unit"
+          },
+          {
+            "name": "confirmDeleteAll",
+            "signature": "fun confirmDeleteAll()",
+            "returns": "Unit"
+          },
+          {
+            "name": "cancelDeleteAll",
+            "signature": "fun cancelDeleteAll()",
+            "returns": "Unit"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "Users require accessible controls for enablement and management with honest failure states.",
+    "description": "Implements a Compose MemorySettingsScreen with toggle, list, delete-one, and confirmed delete-all. It explains that disabling stops future retrieval/storage without deleting existing remote data and renders loading, disabled, empty, unavailable, and error states with accessibility semantics.",
+    "dependencies": [
+      "app/src/main/java/org/goldenpass/androiduse/memory/settings/MemorySettingsRepository_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/settings/MemoryManagementViewModel_Kotlin.prompt"
+    ],
+    "priority": 14,
+    "filename": "app/src/main/java/org/goldenpass/androiduse/memory/settings/MemorySettingsScreen_Kotlin.prompt",
+    "filepath": "app/src/main/java/org/goldenpass/androiduse/memory/settings/MemorySettingsScreen.kt",
+    "tags": [
+      "android",
+      "memory",
+      "compose",
+      "ui"
+    ],
+    "context_urls": [
+      {
+        "url": "https://developer.android.com/develop/ui/compose/state-hoisting",
+        "purpose": "Keep UI state hoisted and testable."
+      },
+      {
+        "url": "https://developer.android.com/develop/ui/compose/accessibility/semantics",
+        "purpose": "Provide accessible labels and state descriptions."
+      }
+    ],
+    "interface": {
+      "type": "page",
+      "page": {
+        "route": "SettingsActivity/memory",
+        "renderingModel": "client",
+        "params": [],
+        "dataSources": [
+          {
+            "kind": "file",
+            "source": "private SharedPreferences: memory_enabled",
+            "description": "Device-scoped enablement only"
+          },
+          {
+            "kind": "api",
+            "source": "/v1/memories",
+            "method": "GET/DELETE",
+            "auth": "application bearer session",
+            "description": "Authenticated remote list and deletion operations"
+          }
+        ],
+        "layout": {
+          "sections": [
+            "enablement",
+            "status",
+            "memory list",
+            "delete-all action"
+          ],
+          "deleteAllConfirmationRequired": true
+        }
+      }
+    }
+  },
+  {
+    "reason": "Manual constructor injection needs one composition root that safely selects backend or no-op behavior.",
+    "description": "Creates and reuses one Ktor HttpClient, policy, telemetry, repositories, gateway, coordinator, and management dependencies. A missing URL or AppSession wires no-op/disabled task memory without disabling the assistant. It adds no DI framework and stores no credentials.",
+    "dependencies": [
+      "app/src/main/java/org/goldenpass/androiduse/memory/config/MemoryConfig_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/settings/MemorySettingsRepository_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/identity/MemoryIdentity_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/policy/DefaultMemoryPolicy_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/transport/BackendMemoryGateway_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/coordinator/DefaultMemoryCoordinator_Kotlin.prompt"
+    ],
+    "priority": 15,
+    "filename": "app/src/main/java/org/goldenpass/androiduse/memory/MemoryComponent_Kotlin.prompt",
+    "filepath": "app/src/main/java/org/goldenpass/androiduse/memory/MemoryComponent.kt",
+    "tags": [
+      "android",
+      "memory",
+      "config"
+    ],
+    "context_urls": [
+      {
+        "url": "https://developer.android.com/topic/architecture/recommendations",
+        "purpose": "Apply testable dependency boundaries and a clear composition root."
+      },
+      {
+        "url": "https://ktor.io/docs/client-create-and-configure.html",
+        "purpose": "Share one configured client instance."
+      }
+    ],
+    "interface": {
+      "type": "config",
+      "config": {
+        "keys": [
+          {
+            "name": "sessionProvider",
+            "type": "SessionProvider",
+            "required": true,
+            "source": "file"
+          },
+          {
+            "name": "memoryConfig",
+            "type": "MemoryConfig",
+            "required": true,
+            "source": "file"
+          },
+          {
+            "name": "memoryTelemetry",
+            "type": "MemoryTelemetry",
+            "required": true,
+            "source": "file"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "The AccessibilityService owns the exact start, successful done, and terminal cleanup boundaries.",
+    "description": "Updates UIAgentAccessibilityService to create a fresh task scope, begin once before the first model call, reuse one MemoryContext for all steps and providers, construct candidates only from the original request and concise confirmed outcome, write only for done or approved explicit requests, and end in centralized terminal cleanup. Failures, cancellation, timeout, parsing/model errors, repeated actions, max steps, interruption, and destruction never write and always clear RAM state. Existing gestures, overlays, screenshots, loop detection, voice, and app fallback remain unchanged.",
+    "dependencies": [
+      "app/src/main/java/org/goldenpass/androiduse/memory/coordinator/DefaultMemoryCoordinator_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/prompt/MemoryPromptRenderer_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/GeminiAgent_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/OpenAIAgent_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/AnthropicAgent_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/MemoryComponent_Kotlin.prompt"
+    ],
+    "priority": 16,
+    "filename": "app/src/main/java/org/goldenpass/androiduse/UIAgentAccessibilityService_Kotlin.prompt",
+    "filepath": "app/src/main/java/org/goldenpass/androiduse/UIAgentAccessibilityService.kt",
+    "tags": [
+      "android",
+      "memory",
+      "accessibility",
+      "entrypoint"
+    ],
+    "context_urls": [
+      {
+        "url": "https://developer.android.com/reference/android/accessibilityservice/AccessibilityService",
+        "purpose": "Respect system-managed interruption and destruction lifecycle."
+      },
+      {
+        "url": "https://developer.android.com/kotlin/coroutines",
+        "purpose": "Keep network work lifecycle-safe and off the main thread."
+      }
+    ],
+    "interface": {
+      "type": "entrypoint",
+      "entrypoint": {
+        "runtime": "Android AccessibilityService",
+        "lifecycle": [
+          "onServiceConnected",
+          "onInterrupt",
+          "onDestroy"
+        ],
+        "terminalCleanup": "endRun for every terminal path"
+      }
+    }
+  },
+  {
+    "reason": "The memory management screen must be reachable from the existing settings entrypoint.",
+    "description": "Updates SettingsActivity to expose the memory settings route and supply manually constructed dependencies while preserving all existing settings behavior and navigation.",
+    "dependencies": [
+      "app/src/main/java/org/goldenpass/androiduse/memory/settings/MemorySettingsScreen_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/MemoryComponent_Kotlin.prompt"
+    ],
+    "priority": 17,
+    "filename": "app/src/main/java/org/goldenpass/androiduse/SettingsActivity_Kotlin.prompt",
+    "filepath": "app/src/main/java/org/goldenpass/androiduse/SettingsActivity.kt",
+    "tags": [
+      "android",
+      "memory",
+      "compose",
+      "entrypoint"
+    ],
+    "context_urls": [
+      {
+        "url": "https://developer.android.com/develop/ui/compose/navigation",
+        "purpose": "Integrate the memory destination into Compose navigation."
+      }
+    ],
+    "interface": {
+      "type": "entrypoint",
+      "entrypoint": {
+        "runtime": "Android Activity",
+        "destination": "SettingsActivity/memory",
+        "content": "MemorySettingsScreen"
+      }
+    }
+  },
+  {
+    "reason": "Deterministic tests need reusable fakes without live network, account, Mem0, or model access.",
+    "description": "Provides fake gateway, session provider, settings repository, telemetry, UUID/clock providers, and privacy-safe fixtures. Fakes capture structured calls without logging sensitive payloads and support success, pending, disabled, unavailable, rejected, timeout, malformed, and cross-user scenarios.",
+    "dependencies": [
+      "app/src/main/java/org/goldenpass/androiduse/memory/domain/MemoryModels_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/telemetry/MemoryTelemetry_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/config/MemoryConfig_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/identity/MemoryIdentity_Kotlin.prompt"
+    ],
+    "priority": 18,
+    "filename": "app/src/test/java/org/goldenpass/androiduse/memory/testkit/MemoryTestKit_Kotlin.prompt",
+    "filepath": "app/src/test/java/org/goldenpass/androiduse/memory/testkit/MemoryTestKit.kt",
+    "tags": [
+      "android",
+      "memory",
+      "test"
+    ],
+    "context_urls": [
+      {
+        "url": "https://developer.android.com/training/testing/fundamentals",
+        "purpose": "Build isolated deterministic Android tests."
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "FakeMemoryGateway",
+            "signature": "class FakeMemoryGateway : MemoryGateway",
+            "returns": "Configurable call-recording fake"
+          },
+          {
+            "name": "memoryFixture",
+            "signature": "fun memoryFixture(id: String, score: Double, text: String): RetrievedMemory",
+            "returns": "Deterministic retrieval fixture"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "R1-R20 and every MUST NOT rule require explicit behavioral and regression coverage.",
+    "description": "Adds unit, adapter, transport, policy, coordinator, and AccessibilityService lifecycle suites with R1-R20 traceability. Covers retrieval boundaries and conflicts, every terminal path, no forbidden data/calls, provider parity, no user-message injection, Ktor auth/timeouts/retries/parsing, pending writes, idempotency, isolation, redaction, and preservation of non-memory behavior.",
+    "dependencies": [
+      "app/src/main/java/org/goldenpass/androiduse/memory/policy/DefaultMemoryPolicy_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/transport/BackendMemoryGateway_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/coordinator/DefaultMemoryCoordinator_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/memory/prompt/MemoryPromptRenderer_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/GeminiAgent_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/OpenAIAgent_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/AnthropicAgent_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/UIAgentAccessibilityService_Kotlin.prompt",
+      "app/src/test/java/org/goldenpass/androiduse/memory/testkit/MemoryTestKit_Kotlin.prompt"
+    ],
+    "priority": 19,
+    "filename": "app/src/test/java/org/goldenpass/androiduse/memory/MemoryContractTest_Kotlin.prompt",
+    "filepath": "app/src/test/java/org/goldenpass/androiduse/memory/MemoryContractTest.kt",
+    "tags": [
+      "android",
+      "memory",
+      "test",
+      "security"
+    ],
+    "context_urls": [
+      {
+        "url": "https://ktor.io/docs/client-testing.html",
+        "purpose": "Test transport deterministically with Ktor MockEngine."
+      },
+      {
+        "url": "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/",
+        "purpose": "Control coroutine timing and cancellation in unit tests."
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "R1ThroughR20ContractSuite",
+            "signature": "class MemoryContractTest",
+            "returns": "Deterministic JUnit 4 verification"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "The Compose management surface needs instrumentation coverage for all visible states and destructive confirmations.",
+    "description": "Adds Compose UI and navigation tests for toggle, list, delete-one, delete-all confirm/cancel, loading, disabled, empty, unavailable, error, accessibility semantics, back navigation, and session changes.",
+    "dependencies": [
+      "app/src/main/java/org/goldenpass/androiduse/memory/settings/MemorySettingsScreen_Kotlin.prompt",
+      "app/src/main/java/org/goldenpass/androiduse/SettingsActivity_Kotlin.prompt",
+      "app/src/test/java/org/goldenpass/androiduse/memory/testkit/MemoryTestKit_Kotlin.prompt"
+    ],
+    "priority": 20,
+    "filename": "app/src/androidTest/java/org/goldenpass/androiduse/memory/settings/MemorySettingsScreenTest_Kotlin.prompt",
+    "filepath": "app/src/androidTest/java/org/goldenpass/androiduse/memory/settings/MemorySettingsScreenTest.kt",
+    "tags": [
+      "android",
+      "memory",
+      "compose",
+      "test"
+    ],
+    "context_urls": [
+      {
+        "url": "https://developer.android.com/develop/ui/compose/testing",
+        "purpose": "Test Compose state, events, and semantics."
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "MemorySettingsScreenTest",
+            "signature": "class MemorySettingsScreenTest",
+            "returns": "Compose instrumentation verification"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "The separately implemented backend needs a precise contract that Android can consume safely.",
+    "description": "Documents /v1/memories search/add/list/delete-one/delete-all and /v1/memory-writes status schemas, bearer session authentication, backend-authoritative identity, allowlisted metadata, 2/3-second client timeouts, bounded retries, idempotency keys, 201/202 confirmation, scoped deletion, and redacted errors. It explicitly forbids Android-side Mem0 credentials and direct Mem0 calls.",
+    "dependencies": [
+      "app/src/main/java/org/goldenpass/androiduse/memory/transport/BackendMemoryGateway_Kotlin.prompt"
+    ],
+    "priority": 21,
+    "filename": "docs/memory-backend-contract_Markdown.prompt",
+    "filepath": "docs/memory-backend-contract.md",
+    "tags": [
+      "memory",
+      "api",
+      "docs",
+      "auth"
+    ],
+    "context_urls": [
+      {
+        "url": "https://docs.mem0.ai/api-reference",
+        "purpose": "Describe the server-side Mem0 boundary without copying its credential model into Android."
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/202",
+        "purpose": "Document accepted-but-pending write semantics."
+      }
+    ],
+    "interface": {
+      "type": "api",
+      "api": {
+        "endpoints": [
+          {
+            "method": "POST",
+            "path": "/v1/memories/search",
+            "auth": "application bearer session"
+          },
+          {
+            "method": "POST",
+            "path": "/v1/memories",
+            "auth": "application bearer session and Idempotency-Key"
+          },
+          {
+            "method": "GET",
+            "path": "/v1/memories",
+            "auth": "application bearer session"
+          },
+          {
+            "method": "DELETE",
+            "path": "/v1/memories/{memoryId}",
+            "auth": "application bearer session"
+          },
+          {
+            "method": "DELETE",
+            "path": "/v1/memories",
+            "auth": "application bearer session and explicit confirmation"
+          },
+          {
+            "method": "GET",
+            "path": "/v1/memory-writes/{operationId}",
+            "auth": "application bearer session"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "Operators and users need setup and privacy guidance that prevents unsafe client configuration.",
+    "description": "Updates the repository README with local/CI MEMORY_BACKEND_BASE_URL setup, SessionProvider integration, no-session/no-op behavior, enablement semantics, server-side-only Mem0 credentials, failure and deletion behavior, architecture, verification commands, and a complete list of device content that is never retained or logged.",
+    "dependencies": [
+      "app/src/main/java/org/goldenpass/androiduse/memory/config/MemoryConfig_Kotlin.prompt",
+      "docs/memory-backend-contract_Markdown.prompt"
+    ],
+    "priority": 22,
+    "filename": "README_Markdown.prompt",
+    "filepath": "README.md",
+    "tags": [
+      "memory",
+      "privacy",
+      "docs"
+    ],
+    "context_urls": [
+      {
+        "url": "https://docs.mem0.ai/api-reference",
+        "purpose": "Reinforce that Mem0 API credentials belong only on the backend."
+      },
+      {
+        "url": "https://developer.android.com/privacy-and-security/about",
+        "purpose": "Explain Android privacy and data-minimization expectations."
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "Memory setup and privacy guide",
+            "signature": "README sections",
+            "returns": "Developer and user documentation"
+          }
+        ]
+      }
+    }
+  }
+]

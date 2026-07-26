@@ -1,0 +1,121 @@
+<pdd-reason>Memory management needs authenticated state handling independent of task-time enablement.</pdd-reason>
+<pdd-interface>
+{
+  "type": "module",
+  "module": {
+    "functions": [
+      {
+        "name": "loadMemories",
+        "signature": "fun loadMemories()",
+        "returns": "Unit"
+      },
+      {
+        "name": "deleteMemory",
+        "signature": "fun deleteMemory(memoryId: String)",
+        "returns": "Unit"
+      },
+      {
+        "name": "requestDeleteAll",
+        "signature": "fun requestDeleteAll()",
+        "returns": "Unit"
+      },
+      {
+        "name": "confirmDeleteAll",
+        "signature": "fun confirmDeleteAll()",
+        "returns": "Unit"
+      },
+      {
+        "name": "cancelDeleteAll",
+        "signature": "fun cancelDeleteAll()",
+        "returns": "Unit"
+      }
+    ]
+  }
+}
+</pdd-interface>
+<pdd-dependency>app/src/main/java/org/goldenpass/androiduse/memory/domain/MemoryModels_Kotlin.prompt</pdd-dependency>
+<pdd-dependency>app/src/main/java/org/goldenpass/androiduse/memory/settings/MemorySettingsRepository_Kotlin.prompt</pdd-dependency>
+<pdd-dependency>app/src/main/java/org/goldenpass/androiduse/memory/identity/MemoryIdentity_Kotlin.prompt</pdd-dependency>
+<pdd-dependency>app/src/main/java/org/goldenpass/androiduse/memory/transport/BackendMemoryGateway_Kotlin.prompt</pdd-dependency>
+<prompt>
+You are implementing `MemoryManagementViewModel_Kotlin` as a production-ready settings state holder in the Android Kotlin package `org.goldenpass.androiduse`. Manages authenticated list and destructive operations independently of task-time enablement. The primary exported surface is: MemoryManagementViewModel and hoisted MemoryManagementState.
+
+Shared Context (canonical data model — use ONLY these fields and types)
+
+<context_data_dictionary>
+<include>prompts/_context/data_dictionary.yaml</include>
+</context_data_dictionary>
+
+CONSTRAINTS: Use ONLY the field names, types, and enum values from the data dictionary above. Do NOT invent new fields or rename existing ones.
+
+Requirements
+1. Implement the settings state holder responsibility exactly: Manages authenticated list and destructive operations independently of task-time enablement.
+2. Provide the declared contract without renaming symbols: loadMemories(): Unit; deleteMemory(memoryId: String): Unit; requestDeleteAll(): Unit; confirmDeleteAll(): Unit; cancelDeleteAll(): Unit.
+3. Use immutable domain values, constructor injection, structured concurrency, deterministic validation, and exhaustive outcome handling appropriate to Kotlin/Android.
+4. Fail open for assistant task execution: memory unavailability must never block, undo, or reinterpret a completed task. Reject invalid scope or policy input before network I/O.
+5. Never persist or log memory text, candidate text, subject identifiers, access tokens, authorization headers, screenshots, UI trees, clipboard, notifications, coordinates, conversation history, raw reasoning, or response bodies.
+6. Use canonical Kotlin camelCase domain names and exact snake_case JSON wire names from shared context; manual org.json DTO mapping is the only wire conversion boundary.
+7. Preserve existing non-memory behavior, public lifecycle hooks, provider behavior, gestures, safety checks, permissions, navigation, and UI behavior unless the coordinated interface migration requires a narrow change.
+8. Avoid introducing frameworks or dependencies. Reuse the repository's existing Android, Compose, coroutine, Ktor 2.3.12 OkHttp-engine, org.json, JUnit 4, and test patterns where applicable.
+9. Every list/delete operation creates a fresh management scope and binds responses to the initiating session/run; ignore stale or foreign-session responses.
+10. Management remains available when task memory is disabled. Model Disabled, Loading, Empty, Content, Unavailable, Error, Deleting, and separate delete-all confirmation state.
+11. Auth testability: inject SessionProvider/token-verification boundaries so tests never call real identity services.
+12. Handle missing, expired, invalid, revoked, or insufficient-scope session tokens and network failures. OAuth issuance/refresh/revocation and CSRF state validation belong to the application session provider/backend; do not invent an OAuth flow in this Android memory module.
+
+Dependencies
+<memorymodels_kotlin>
+  <!-- Prompt dependency; expected generated Kotlin/Markdown contract from MemoryModels_Kotlin.prompt. Do not treat this as source context. -->
+</memorymodels_kotlin>
+<memorysettingsrepository_kotlin>
+  <!-- Prompt dependency; expected generated Kotlin/Markdown contract from MemorySettingsRepository_Kotlin.prompt. Do not treat this as source context. -->
+</memorysettingsrepository_kotlin>
+<memoryidentity_kotlin>
+  <!-- Prompt dependency; expected generated Kotlin/Markdown contract from MemoryIdentity_Kotlin.prompt. Do not treat this as source context. -->
+</memoryidentity_kotlin>
+<backendmemorygateway_kotlin>
+  <!-- Prompt dependency; expected generated Kotlin/Markdown contract from BackendMemoryGateway_Kotlin.prompt. Do not treat this as source context. -->
+</backendmemorygateway_kotlin>
+<model_lifecycle_aware_ui_state>
+<web>https://developer.android.com/topic/architecture/ui-layer/stateholders</web>
+</model_lifecycle_aware_ui_state>
+
+Prompt Dependencies:
+- `MemoryModels_Kotlin.prompt` — import and call only the exact symbols listed under Required Imports and Dependency API Reference.
+- `MemorySettingsRepository_Kotlin.prompt` — import and call only the exact symbols listed under Required Imports and Dependency API Reference.
+- `MemoryIdentity_Kotlin.prompt` — import and call only the exact symbols listed under Required Imports and Dependency API Reference.
+- `BackendMemoryGateway_Kotlin.prompt` — import and call only the exact symbols listed under Required Imports and Dependency API Reference.
+
+## Required Imports (from Interface Contract Table)
+- `import org.goldenpass.androiduse.memory.domain.MemoryGateway`
+- `import org.goldenpass.androiduse.memory.identity.MemoryScopeFactory`
+- `import org.goldenpass.androiduse.memory.settings.MemorySettingsRepository`
+
+## Dependency API Reference
+- Exact module contract: `loadMemories(): Unit; deleteMemory(memoryId: String): Unit; requestDeleteAll(): Unit; confirmDeleteAll(): Unit; cancelDeleteAll(): Unit`.
+- Call dependency methods with exactly the declared arguments and result types. Do not invent overloads, aliases, transport fields, or alternate error types.
+- For types and endpoint fields, use the included canonical context; mention only the specific fields used in implementation comments, never duplicate schema tables.
+
+Testing Strategy
+- Mock boundaries: loadMemories(): Unit; deleteMemory(memoryId: String): Unit; requestDeleteAll(): Unit; confirmDeleteAll(): Unit; cancelDeleteAll(): Unit.
+- Return shapes: use exact `MemoryResult` variants and endpoint schemas from shared context; never use ad-hoc null/error shapes.
+- Cover success, disabled/unconfigured, rejected input, unavailable/timeout, cancellation, malformed response, and session-change cases applicable to this module.
+- External services must be represented by injected fakes or Ktor MockEngine; no live identity, backend, Mem0, or model calls.
+
+Instructions
+- Generate or update the output associated by `.pddrc` with this prompt. Use the package derived from that output filepath.
+- Inspect included existing source before editing. Keep changes narrowly scoped and make coordinated caller updates only where this prompt explicitly owns an interface migration.
+- Validate all untrusted values at their boundary; normalize only where policy explicitly permits it. Never use caller-provided identity as authority.
+- Keep blocking/network work off the main thread and propagate coroutine cancellation. Do not catch `CancellationException` as an ordinary unavailable failure.
+- Redact errors into allowlisted categories. Telemetry may contain only operation, status, latency, optional count, and sanitized category.
+- Add focused deterministic tests or test seams appropriate to this artifact. Assertions must verify both expected behavior and absence of forbidden persistence, logging, messages, and network calls.
+- Do not introduce Android-side Mem0 SDK calls, credentials, database storage, chat-history persistence, or a DI framework.
+
+Deliverable
+- Production-ready implementation at the `.pddrc` output path for `MemoryManagementViewModel_Kotlin.prompt`, with exact exported contract: `loadMemories(): Unit; deleteMemory(memoryId: String): Unit; requestDeleteAll(): Unit; confirmDeleteAll(): Unit; cancelDeleteAll(): Unit`.
+- Any narrowly necessary coordinated interface/call-site updates plus deterministic tests, preserving all unrelated behavior.
+
+Implementation assumptions (explicit)
+- The architecture and shared YAML are aligned: retrieval is bounded to 4000 combined characters and stableAgentId is androiduse_assistant.
+- Kotlin imports derive from architecture filepaths and package org.goldenpass.androiduse; generated code must verify existing local declarations and avoid duplicate types.
+- Prompt dependencies generate code and therefore are described as contracts, not included as nonexistent example files.
+</prompt>

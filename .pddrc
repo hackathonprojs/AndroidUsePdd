@@ -1,0 +1,161 @@
+version: "1.0"
+
+contexts:
+  MemoryModels:
+    paths: ["*MemoryModels*"]
+    defaults:
+      outputs:
+        code:
+          path: "app/src/main/java/org/goldenpass/androiduse/memory/domain/MemoryModels.kt"
+
+  MemoryTelemetry:
+    paths: ["*MemoryTelemetry*"]
+    defaults:
+      outputs:
+        code:
+          path: "app/src/main/java/org/goldenpass/androiduse/memory/telemetry/MemoryTelemetry.kt"
+
+  MemoryConfig:
+    paths: ["*MemoryConfig*"]
+    defaults:
+      outputs:
+        code:
+          path: "app/src/main/java/org/goldenpass/androiduse/memory/config/MemoryConfig.kt"
+
+  MemorySettingsRepository:
+    paths: ["*MemorySettingsRepository*"]
+    defaults:
+      outputs:
+        code:
+          path: "app/src/main/java/org/goldenpass/androiduse/memory/settings/MemorySettingsRepository.kt"
+
+  MemoryIdentity:
+    paths: ["*MemoryIdentity*"]
+    defaults:
+      outputs:
+        code:
+          path: "app/src/main/java/org/goldenpass/androiduse/memory/identity/MemoryIdentity.kt"
+
+  DefaultMemoryPolicy:
+    paths: ["*DefaultMemoryPolicy*"]
+    defaults:
+      outputs:
+        code:
+          path: "app/src/main/java/org/goldenpass/androiduse/memory/policy/DefaultMemoryPolicy.kt"
+
+  BackendMemoryGateway:
+    paths: ["*BackendMemoryGateway*"]
+    defaults:
+      outputs:
+        code:
+          path: "app/src/main/java/org/goldenpass/androiduse/memory/transport/BackendMemoryGateway.kt"
+
+  DefaultMemoryCoordinator:
+    paths: ["*DefaultMemoryCoordinator*"]
+    defaults:
+      outputs:
+        code:
+          path: "app/src/main/java/org/goldenpass/androiduse/memory/coordinator/DefaultMemoryCoordinator.kt"
+
+  MemoryPromptRenderer:
+    paths: ["*MemoryPromptRenderer*"]
+    defaults:
+      outputs:
+        code:
+          path: "app/src/main/java/org/goldenpass/androiduse/memory/prompt/MemoryPromptRenderer.kt"
+
+  GeminiAgent:
+    paths: ["*GeminiAgent*"]
+    defaults:
+      outputs:
+        code:
+          path: "app/src/main/java/org/goldenpass/androiduse/GeminiAgent.kt"
+
+  OpenAIAgent:
+    paths: ["*OpenAIAgent*"]
+    defaults:
+      outputs:
+        code:
+          path: "app/src/main/java/org/goldenpass/androiduse/OpenAIAgent.kt"
+
+  AnthropicAgent:
+    paths: ["*AnthropicAgent*"]
+    defaults:
+      outputs:
+        code:
+          path: "app/src/main/java/org/goldenpass/androiduse/AnthropicAgent.kt"
+
+  MemoryManagementViewModel:
+    paths: ["*MemoryManagementViewModel*"]
+    defaults:
+      outputs:
+        code:
+          path: "app/src/main/java/org/goldenpass/androiduse/memory/settings/MemoryManagementViewModel.kt"
+
+  MemorySettingsScreen:
+    paths: ["*MemorySettingsScreen*"]
+    defaults:
+      outputs:
+        code:
+          path: "app/src/main/java/org/goldenpass/androiduse/memory/settings/MemorySettingsScreen.kt"
+
+  MemoryComponent:
+    paths: ["*MemoryComponent*"]
+    defaults:
+      outputs:
+        code:
+          path: "app/src/main/java/org/goldenpass/androiduse/memory/MemoryComponent.kt"
+
+  UIAgentAccessibilityService:
+    paths: ["*UIAgentAccessibilityService*"]
+    defaults:
+      outputs:
+        code:
+          path: "app/src/main/java/org/goldenpass/androiduse/UIAgentAccessibilityService.kt"
+
+  SettingsActivity:
+    paths: ["*SettingsActivity*"]
+    defaults:
+      outputs:
+        code:
+          path: "app/src/main/java/org/goldenpass/androiduse/SettingsActivity.kt"
+
+  MemoryTestKit:
+    paths: ["*MemoryTestKit*"]
+    defaults:
+      outputs:
+        code:
+          path: "app/src/test/java/org/goldenpass/androiduse/memory/testkit/MemoryTestKit.kt"
+
+  MemoryContractTest:
+    paths: ["*MemoryContractTest*"]
+    defaults:
+      outputs:
+        code:
+          path: "app/src/test/java/org/goldenpass/androiduse/memory/MemoryContractTest.kt"
+
+  MemorySettingsScreenTest:
+    paths: ["*MemorySettingsScreenTest*"]
+    defaults:
+      outputs:
+        code:
+          path: "app/src/androidTest/java/org/goldenpass/androiduse/memory/settings/MemorySettingsScreenTest.kt"
+
+  memory-backend-contract:
+    paths: ["*memory-backend-contract*"]
+    defaults:
+      outputs:
+        code:
+          path: "docs/memory-backend-contract.md"
+
+  README:
+    paths: ["*README*"]
+    defaults:
+      outputs:
+        code:
+          path: "README.md"
+
+  default:
+    defaults:
+      prompts_dir: "prompts/"
+      generate_output_path: "src/"

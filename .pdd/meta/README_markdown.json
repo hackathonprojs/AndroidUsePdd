@@ -1,0 +1,14 @@
+{
+  "pdd_version": "0.0.309.dev71",
+  "timestamp": "2026-07-26T00:04:43.634506+00:00",
+  "command": "sync",
+  "prompt_hash": "170bdb10f7b8bbc2901f5a160ff4f47946cdd91ddb699bf491dc6eee3fac8008",
+  "code_hash": "6f1632328df7c22cd54b76f8b78e13032b68f7dbd88b609ae9f411369486f1f3",
+  "example_hash": null,
+  "test_hash": null,
+  "test_files": {},
+  "include_deps": {
+    "/tmp/pdd_job_ZWgoneMEEQT0uVLOUlUT_k8frucis/prompts/_context/data_dictionary.yaml": "89eb5a3f71989c83ddd3badc9fb048faf538d090a06a50ee6dddc63744810c3a",
+    "/tmp/pdd_job_ZWgoneMEEQT0uVLOUlUT_k8frucis/README.md": "6f1632328df7c22cd54b76f8b78e13032b68f7dbd88b609ae9f411369486f1f3"
+  }
+}

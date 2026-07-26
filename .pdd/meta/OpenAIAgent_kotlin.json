@@ -1,0 +1,14 @@
+{
+  "pdd_version": "0.0.309.dev71",
+  "timestamp": "2026-07-26T00:04:43.504174+00:00",
+  "command": "sync",
+  "prompt_hash": "ca4fa0612b433b3819c225d68299fcbbc8ac96f19a3b4d3a5be6c61dd6927732",
+  "code_hash": "ec7918d369ad34915fb8740270c1b832c631ce4a9bc28393cb26104b05e227ab",
+  "example_hash": null,
+  "test_hash": null,
+  "test_files": {},
+  "include_deps": {
+    "/tmp/pdd_job_ZWgoneMEEQT0uVLOUlUT_k8frucis/prompts/_context/data_dictionary.yaml": "89eb5a3f71989c83ddd3badc9fb048faf538d090a06a50ee6dddc63744810c3a",
+    "/tmp/pdd_job_ZWgoneMEEQT0uVLOUlUT_k8frucis/app/src/main/java/org/goldenpass/androiduse/OpenAIAgent.kt": "ec7918d369ad34915fb8740270c1b832c631ce4a9bc28393cb26104b05e227ab"
+  }
+}

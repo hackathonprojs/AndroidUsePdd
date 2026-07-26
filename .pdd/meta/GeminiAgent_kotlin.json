@@ -1,0 +1,14 @@
+{
+  "pdd_version": "0.0.309.dev71",
+  "timestamp": "2026-07-26T00:04:41.804017+00:00",
+  "command": "sync",
+  "prompt_hash": "bcb36431ff29bb3bdf705a1be55212cb4c5f73f2fc6c81a6113994b38995a641",
+  "code_hash": "29ee0a2bb665c02befb5cd679be569cf38e0060a5cae5a489938992feb92b386",
+  "example_hash": null,
+  "test_hash": null,
+  "test_files": {},
+  "include_deps": {
+    "/tmp/pdd_job_ZWgoneMEEQT0uVLOUlUT_k8frucis/prompts/_context/data_dictionary.yaml": "89eb5a3f71989c83ddd3badc9fb048faf538d090a06a50ee6dddc63744810c3a",
+    "/tmp/pdd_job_ZWgoneMEEQT0uVLOUlUT_k8frucis/app/src/main/java/org/goldenpass/androiduse/GeminiAgent.kt": "29ee0a2bb665c02befb5cd679be569cf38e0060a5cae5a489938992feb92b386"
+  }
+}

@@ -1,0 +1,64 @@
+<pdd-reason>Memory failures must be observable without exposing private content or credentials.</pdd-reason>
+<pdd-interface>
+{
+  "type": "module",
+  "module": {
+    "functions": [
+      {
+        "name": "MemoryTelemetry.record",
+        "signature": "fun record(operation: MemoryOperation, status: MemoryStatus, latencyMs: Long, resultCount: Int?, failureCategory: MemoryFailureCategory?)",
+        "returns": "Unit",
+        "sideEffects": "Emits allowlisted structured telemetry"
+      }
+    ]
+  }
+}
+</pdd-interface>
+<prompt>
+You are implementing `MemoryTelemetry_Kotlin` as a production-ready observability module in the Android Kotlin package `org.goldenpass.androiduse`. Provides privacy-safe structured telemetry with no-op and redacted Logcat implementations. The primary exported surface is: MemoryTelemetry, MemoryOperation, MemoryStatus, MemoryFailureCategory, NoOpMemoryTelemetry, RedactedLogcatMemoryTelemetry.
+
+Shared Context (canonical data model — use ONLY these fields and types)
+
+<context_data_dictionary>
+<include>prompts/_context/data_dictionary.yaml</include>
+</context_data_dictionary>
+
+CONSTRAINTS: Use ONLY the field names, types, and enum values from the data dictionary above. Do NOT invent new fields or rename existing ones.
+
+Requirements
+1. Implement the observability module responsibility exactly: Provides privacy-safe structured telemetry with no-op and redacted Logcat implementations.
+2. Provide the declared contract without renaming symbols: MemoryTelemetry.record(operation: MemoryOperation, status: MemoryStatus, latencyMs: Long, resultCount: Int?, failureCategory: MemoryFailureCategory?).
+5. Never persist or log memory text, candidate text, subject identifiers, access tokens, authorization headers, screenshots, UI trees, clipboard, notifications, coordinates, conversation history, raw reasoning, or response bodies.
+7. Preserve existing non-memory behavior, public lifecycle hooks, provider behavior, gestures, safety checks, permissions, navigation, and UI behavior unless the coordinated interface migration requires a narrow change.
+
+Dependencies
+<avoid_sensitive_information_disclosure_through_logcat>
+<web>https://developer.android.com/privacy-and-security/risks/log-info-disclosure</web>
+</avoid_sensitive_information_disclosure_through_logcat>
+
+Prompt Dependencies:
+- None.
+
+## Required Imports (from Interface Contract Table)
+- No cross-module imports; define this module in its filepath/package and use platform/library imports only.
+
+## Dependency API Reference
+- Exact module contract: `MemoryTelemetry.record(operation: MemoryOperation, status: MemoryStatus, latencyMs: Long, resultCount: Int?, failureCategory: MemoryFailureCategory?)`.
+- Call dependency methods with exactly the declared arguments and result types. Do not invent overloads, aliases, transport fields, or alternate error types.
+- For types and endpoint fields, use the included canonical context; mention only the specific fields used in implementation comments, never duplicate schema tables.
+
+Instructions
+- Generate or update the output associated by `.pddrc` with this prompt. Use the package derived from that output filepath.
+- Inspect included existing source before editing. Keep changes narrowly scoped and make coordinated caller updates only where this prompt explicitly owns an interface migration.
+- Add focused deterministic tests or test seams appropriate to this artifact. Assertions must verify both expected behavior and absence of forbidden persistence, logging, messages, and network calls.
+- Do not introduce Android-side Mem0 SDK calls, credentials, database storage, chat-history persistence, or a DI framework.
+
+Deliverable
+- Production-ready implementation at the `.pddrc` output path for `MemoryTelemetry_Kotlin.prompt`, with exact exported contract: `MemoryTelemetry.record(operation: MemoryOperation, status: MemoryStatus, latencyMs: Long, resultCount: Int?, failureCategory: MemoryFailureCategory?)`.
+- Any narrowly necessary coordinated interface/call-site updates plus deterministic tests, preserving all unrelated behavior.
+
+Implementation assumptions (explicit)
+- The architecture and shared YAML are aligned: retrieval is bounded to 4000 combined characters and stableAgentId is androiduse_assistant.
+- Kotlin imports derive from architecture filepaths and package org.goldenpass.androiduse; generated code must verify existing local declarations and avoid duplicate types.
+- Prompt dependencies generate code and therefore are described as contracts, not included as nonexistent example files.
+</prompt>

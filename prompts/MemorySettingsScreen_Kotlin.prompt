@@ -1,0 +1,103 @@
+<pdd-reason>Users require accessible controls for enablement and management with honest failure states.</pdd-reason>
+<pdd-interface>
+{
+  "type": "page",
+  "page": {
+    "route": "SettingsActivity/memory",
+    "renderingModel": "client",
+    "params": [],
+    "dataSources": [
+      {
+        "kind": "file",
+        "source": "private SharedPreferences: memory_enabled",
+        "description": "Device-scoped enablement only"
+      },
+      {
+        "kind": "api",
+        "source": "/v1/memories",
+        "method": "GET/DELETE",
+        "auth": "application bearer session",
+        "description": "Authenticated remote list and deletion operations"
+      }
+    ],
+    "layout": {
+      "sections": [
+        "enablement",
+        "status",
+        "memory list",
+        "delete-all action"
+      ],
+      "deleteAllConfirmationRequired": true
+    }
+  }
+}
+</pdd-interface>
+<pdd-dependency>app/src/main/java/org/goldenpass/androiduse/memory/settings/MemorySettingsRepository_Kotlin.prompt</pdd-dependency>
+<pdd-dependency>app/src/main/java/org/goldenpass/androiduse/memory/settings/MemoryManagementViewModel_Kotlin.prompt</pdd-dependency>
+<prompt>
+You are implementing `MemorySettingsScreen_Kotlin` as a production-ready Compose page in the Android Kotlin package `org.goldenpass.androiduse`. Provides accessible enablement, listing, delete-one, and confirmed delete-all controls. The primary exported surface is: MemorySettingsScreen composable at SettingsActivity/memory.
+
+Shared Context (canonical data model — use ONLY these fields and types)
+
+<context_data_dictionary>
+<include>prompts/_context/data_dictionary.yaml</include>
+</context_data_dictionary>
+
+CONSTRAINTS: Use ONLY the field names, types, and enum values from the data dictionary above. Do NOT invent new fields or rename existing ones.
+
+Requirements
+1. Implement the Compose page responsibility exactly: Provides accessible enablement, listing, delete-one, and confirmed delete-all controls.
+2. Provide the declared contract without renaming symbols: Hoisted callbacks/state; sections: enablement, status, memory list, delete-all; explicit delete-all confirmation.
+5. Never persist or log memory text, candidate text, subject identifiers, access tokens, authorization headers, screenshots, UI trees, clipboard, notifications, coordinates, conversation history, raw reasoning, or response bodies.
+7. Preserve existing non-memory behavior, public lifecycle hooks, provider behavior, gestures, safety checks, permissions, navigation, and UI behavior unless the coordinated interface migration requires a narrow change.
+9. This is Android Compose client UI, not Next.js. Keep state hoisted; do not perform backend calls directly in composables.
+10. Explain truthfully that disabling stops future retrieval/storage but does not delete existing remote memories. Require explicit delete-all confirmation and accessible labels/state descriptions/touch targets.
+
+Dependencies
+<memorysettingsrepository_kotlin>
+  <!-- Prompt dependency; expected generated Kotlin/Markdown contract from MemorySettingsRepository_Kotlin.prompt. Do not treat this as source context. -->
+</memorysettingsrepository_kotlin>
+<memorymanagementviewmodel_kotlin>
+  <!-- Prompt dependency; expected generated Kotlin/Markdown contract from MemoryManagementViewModel_Kotlin.prompt. Do not treat this as source context. -->
+</memorymanagementviewmodel_kotlin>
+<keep_ui_state_hoisted>
+<web>https://developer.android.com/develop/ui/compose/state-hoisting</web>
+</keep_ui_state_hoisted>
+<provide_accessible_semantics>
+<web>https://developer.android.com/develop/ui/compose/accessibility/semantics</web>
+</provide_accessible_semantics>
+
+Prompt Dependencies:
+- `MemorySettingsRepository_Kotlin.prompt` — import and call only the exact symbols listed under Required Imports and Dependency API Reference.
+- `MemoryManagementViewModel_Kotlin.prompt` — import and call only the exact symbols listed under Required Imports and Dependency API Reference.
+
+## Required Imports (from Interface Contract Table)
+- `import org.goldenpass.androiduse.memory.settings.MemoryManagementViewModel`
+- `import org.goldenpass.androiduse.memory.settings.MemorySettingsRepository`
+
+## Dependency API Reference
+- Exact module contract: `Hoisted callbacks/state; sections: enablement, status, memory list, delete-all; explicit delete-all confirmation`.
+- Call dependency methods with exactly the declared arguments and result types. Do not invent overloads, aliases, transport fields, or alternate error types.
+- For types and endpoint fields, use the included canonical context; mention only the specific fields used in implementation comments, never duplicate schema tables.
+
+Testing Strategy
+- Mock boundaries: Hoisted callbacks/state; sections: enablement, status, memory list, delete-all; explicit delete-all confirmation.
+- Return shapes: use exact `MemoryResult` variants and endpoint schemas from shared context; never use ad-hoc null/error shapes.
+- Cover success, disabled/unconfigured, rejected input, unavailable/timeout, cancellation, malformed response, and session-change cases applicable to this module.
+- External services must be represented by injected fakes or Ktor MockEngine; no live identity, backend, Mem0, or model calls.
+
+Instructions
+- Generate or update the output associated by `.pddrc` with this prompt. Use the package derived from that output filepath.
+- Inspect included existing source before editing. Keep changes narrowly scoped and make coordinated caller updates only where this prompt explicitly owns an interface migration.
+- Add focused deterministic tests or test seams appropriate to this artifact. Assertions must verify both expected behavior and absence of forbidden persistence, logging, messages, and network calls.
+- Do not introduce Android-side Mem0 SDK calls, credentials, database storage, chat-history persistence, or a DI framework.
+
+Deliverable
+- Production-ready implementation at the `.pddrc` output path for `MemorySettingsScreen_Kotlin.prompt`, with exact exported contract: `Hoisted callbacks/state; sections: enablement, status, memory list, delete-all; explicit delete-all confirmation`.
+- Any narrowly necessary coordinated interface/call-site updates plus deterministic tests, preserving all unrelated behavior.
+
+Implementation assumptions (explicit)
+- The architecture and shared YAML are aligned: retrieval is bounded to 4000 combined characters and stableAgentId is androiduse_assistant.
+- Kotlin imports derive from architecture filepaths and package org.goldenpass.androiduse; generated code must verify existing local declarations and avoid duplicate types.
+- Prompt dependencies generate code and therefore are described as contracts, not included as nonexistent example files.
+</prompt>

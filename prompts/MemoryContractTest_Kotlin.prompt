@@ -1,0 +1,119 @@
+<pdd-reason>R1-R20 and every MUST NOT rule require explicit behavioral and regression coverage.</pdd-reason>
+<pdd-interface>
+{
+  "type": "module",
+  "module": {
+    "functions": [
+      {
+        "name": "R1ThroughR20ContractSuite",
+        "signature": "class MemoryContractTest",
+        "returns": "Deterministic JUnit 4 verification"
+      }
+    ]
+  }
+}
+</pdd-interface>
+<pdd-dependency>app/src/main/java/org/goldenpass/androiduse/memory/policy/DefaultMemoryPolicy_Kotlin.prompt</pdd-dependency>
+<pdd-dependency>app/src/main/java/org/goldenpass/androiduse/memory/transport/BackendMemoryGateway_Kotlin.prompt</pdd-dependency>
+<pdd-dependency>app/src/main/java/org/goldenpass/androiduse/memory/coordinator/DefaultMemoryCoordinator_Kotlin.prompt</pdd-dependency>
+<pdd-dependency>app/src/main/java/org/goldenpass/androiduse/memory/prompt/MemoryPromptRenderer_Kotlin.prompt</pdd-dependency>
+<pdd-dependency>app/src/main/java/org/goldenpass/androiduse/GeminiAgent_Kotlin.prompt</pdd-dependency>
+<pdd-dependency>app/src/main/java/org/goldenpass/androiduse/OpenAIAgent_Kotlin.prompt</pdd-dependency>
+<pdd-dependency>app/src/main/java/org/goldenpass/androiduse/AnthropicAgent_Kotlin.prompt</pdd-dependency>
+<pdd-dependency>app/src/main/java/org/goldenpass/androiduse/UIAgentAccessibilityService_Kotlin.prompt</pdd-dependency>
+<pdd-dependency>app/src/test/java/org/goldenpass/androiduse/memory/testkit/MemoryTestKit_Kotlin.prompt</pdd-dependency>
+<prompt>
+You are implementing `MemoryContractTest_Kotlin` as a production-ready JUnit 4 contract suite in the Android Kotlin package `org.goldenpass.androiduse`. Verifies R1-R20, forbidden flows, provider parity, transport, policy, coordination, and lifecycle behavior. The primary exported surface is: MemoryContractTest.
+
+Shared Context (canonical data model — use ONLY these fields and types)
+
+<context_data_dictionary>
+<include>prompts/_context/data_dictionary.yaml</include>
+</context_data_dictionary>
+
+CONSTRAINTS: Use ONLY the field names, types, and enum values from the data dictionary above. Do NOT invent new fields or rename existing ones.
+
+Requirements
+1. Implement the JUnit 4 contract suite responsibility exactly: Verifies R1-R20, forbidden flows, provider parity, transport, policy, coordination, and lifecycle behavior.
+2. Provide the declared contract without renaming symbols: class MemoryContractTest with explicit R1-R20 traceability.
+5. Never persist or log memory text, candidate text, subject identifiers, access tokens, authorization headers, screenshots, UI trees, clipboard, notifications, coordinates, conversation history, raw reasoning, or response bodies.
+7. Preserve existing non-memory behavior, public lifecycle hooks, provider behavior, gestures, safety checks, permissions, navigation, and UI behavior unless the coordinated interface migration requires a narrow change.
+9. Create named tests or a traceability map for every R1-R20 requirement and every MUST NOT rule; failures must identify the contract clause.
+10. Use Ktor MockEngine and coroutine-test only if already available; otherwise specify the minimal existing-compatible test setup rather than adding an unpinned dependency.
+
+Dependencies
+<defaultmemorypolicy_kotlin>
+  <!-- Prompt dependency; expected generated Kotlin/Markdown contract from DefaultMemoryPolicy_Kotlin.prompt. Do not treat this as source context. -->
+</defaultmemorypolicy_kotlin>
+<backendmemorygateway_kotlin>
+  <!-- Prompt dependency; expected generated Kotlin/Markdown contract from BackendMemoryGateway_Kotlin.prompt. Do not treat this as source context. -->
+</backendmemorygateway_kotlin>
+<defaultmemorycoordinator_kotlin>
+  <!-- Prompt dependency; expected generated Kotlin/Markdown contract from DefaultMemoryCoordinator_Kotlin.prompt. Do not treat this as source context. -->
+</defaultmemorycoordinator_kotlin>
+<memorypromptrenderer_kotlin>
+  <!-- Prompt dependency; expected generated Kotlin/Markdown contract from MemoryPromptRenderer_Kotlin.prompt. Do not treat this as source context. -->
+</memorypromptrenderer_kotlin>
+<geminiagent_kotlin>
+  <!-- Prompt dependency; expected generated Kotlin/Markdown contract from GeminiAgent_Kotlin.prompt. Do not treat this as source context. -->
+</geminiagent_kotlin>
+<openaiagent_kotlin>
+  <!-- Prompt dependency; expected generated Kotlin/Markdown contract from OpenAIAgent_Kotlin.prompt. Do not treat this as source context. -->
+</openaiagent_kotlin>
+<anthropicagent_kotlin>
+  <!-- Prompt dependency; expected generated Kotlin/Markdown contract from AnthropicAgent_Kotlin.prompt. Do not treat this as source context. -->
+</anthropicagent_kotlin>
+<uiagentaccessibilityservice_kotlin>
+  <!-- Prompt dependency; expected generated Kotlin/Markdown contract from UIAgentAccessibilityService_Kotlin.prompt. Do not treat this as source context. -->
+</uiagentaccessibilityservice_kotlin>
+<memorytestkit_kotlin>
+  <!-- Prompt dependency; expected generated Kotlin/Markdown contract from MemoryTestKit_Kotlin.prompt. Do not treat this as source context. -->
+</memorytestkit_kotlin>
+<test_with_mockengine>
+<web>https://ktor.io/docs/client-testing.html</web>
+</test_with_mockengine>
+<control_coroutine_timing>
+<web>https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/</web>
+</control_coroutine_timing>
+
+Prompt Dependencies:
+- `DefaultMemoryPolicy_Kotlin.prompt` — import and call only the exact symbols listed under Required Imports and Dependency API Reference.
+- `BackendMemoryGateway_Kotlin.prompt` — import and call only the exact symbols listed under Required Imports and Dependency API Reference.
+- `DefaultMemoryCoordinator_Kotlin.prompt` — import and call only the exact symbols listed under Required Imports and Dependency API Reference.
+- `MemoryPromptRenderer_Kotlin.prompt` — import and call only the exact symbols listed under Required Imports and Dependency API Reference.
+- `GeminiAgent_Kotlin.prompt` — import and call only the exact symbols listed under Required Imports and Dependency API Reference.
+- `OpenAIAgent_Kotlin.prompt` — import and call only the exact symbols listed under Required Imports and Dependency API Reference.
+- `AnthropicAgent_Kotlin.prompt` — import and call only the exact symbols listed under Required Imports and Dependency API Reference.
+- `UIAgentAccessibilityService_Kotlin.prompt` — import and call only the exact symbols listed under Required Imports and Dependency API Reference.
+- `MemoryTestKit_Kotlin.prompt` — import and call only the exact symbols listed under Required Imports and Dependency API Reference.
+
+## Required Imports (from Interface Contract Table)
+- `import org.goldenpass.androiduse.memory.testkit.FakeMemoryGateway`
+- `import org.goldenpass.androiduse.memory.testkit.memoryFixture`
+
+## Dependency API Reference
+- Exact module contract: `class MemoryContractTest with explicit R1-R20 traceability`.
+- Call dependency methods with exactly the declared arguments and result types. Do not invent overloads, aliases, transport fields, or alternate error types.
+- For types and endpoint fields, use the included canonical context; mention only the specific fields used in implementation comments, never duplicate schema tables.
+
+Testing Strategy
+- Mock boundaries: class MemoryContractTest with explicit R1-R20 traceability.
+- Return shapes: use exact `MemoryResult` variants and endpoint schemas from shared context; never use ad-hoc null/error shapes.
+- Cover success, disabled/unconfigured, rejected input, unavailable/timeout, cancellation, malformed response, and session-change cases applicable to this module.
+- External services must be represented by injected fakes or Ktor MockEngine; no live identity, backend, Mem0, or model calls.
+
+Instructions
+- Generate or update the output associated by `.pddrc` with this prompt. Use the package derived from that output filepath.
+- Inspect included existing source before editing. Keep changes narrowly scoped and make coordinated caller updates only where this prompt explicitly owns an interface migration.
+- Add focused deterministic tests or test seams appropriate to this artifact. Assertions must verify both expected behavior and absence of forbidden persistence, logging, messages, and network calls.
+- Do not introduce Android-side Mem0 SDK calls, credentials, database storage, chat-history persistence, or a DI framework.
+
+Deliverable
+- Production-ready implementation at the `.pddrc` output path for `MemoryContractTest_Kotlin.prompt`, with exact exported contract: `class MemoryContractTest with explicit R1-R20 traceability`.
+- Any narrowly necessary coordinated interface/call-site updates plus deterministic tests, preserving all unrelated behavior.
+
+Implementation assumptions (explicit)
+- The architecture and shared YAML are aligned: retrieval is bounded to 4000 combined characters and stableAgentId is androiduse_assistant.
+- Kotlin imports derive from architecture filepaths and package org.goldenpass.androiduse; generated code must verify existing local declarations and avoid duplicate types.
+- Prompt dependencies generate code and therefore are described as contracts, not included as nonexistent example files.
+</prompt>

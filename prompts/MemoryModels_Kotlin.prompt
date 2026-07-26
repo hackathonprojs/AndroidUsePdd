@@ -1,0 +1,99 @@
+<pdd-reason>All memory features require transport-free, provider-neutral contracts and immutable values.</pdd-reason>
+<pdd-interface>
+{
+  "type": "module",
+  "module": {
+    "functions": [
+      {
+        "name": "MemoryGateway.search",
+        "signature": "suspend fun search(query: String, scope: MemoryScope): MemoryResult<List<RetrievedMemory>>",
+        "returns": "Scoped search result"
+      },
+      {
+        "name": "MemoryGateway.add",
+        "signature": "suspend fun add(candidate: MemoryCandidate, scope: MemoryScope): MemoryResult<String>",
+        "returns": "Confirmed memory ID, pending operation, or failure"
+      },
+      {
+        "name": "MemoryGateway.list",
+        "signature": "suspend fun list(scope: MemoryScope): MemoryResult<List<RetrievedMemory>>",
+        "returns": "Scoped memory list"
+      },
+      {
+        "name": "MemoryGateway.delete",
+        "signature": "suspend fun delete(memoryId: String, scope: MemoryScope): MemoryResult<Unit>",
+        "returns": "Scoped delete result"
+      },
+      {
+        "name": "MemoryGateway.deleteAll",
+        "signature": "suspend fun deleteAll(scope: MemoryScope): MemoryResult<Unit>",
+        "returns": "Confirmed scoped delete-all result"
+      },
+      {
+        "name": "MemoryCoordinator.beginRun",
+        "signature": "suspend fun beginRun(task: String, scope: MemoryScope): MemoryContext",
+        "returns": "Bounded fail-open context"
+      },
+      {
+        "name": "MemoryCoordinator.completeRun",
+        "signature": "suspend fun completeRun(candidate: MemoryCandidate, scope: MemoryScope): MemoryResult<String>",
+        "returns": "Idempotent write result"
+      },
+      {
+        "name": "MemoryCoordinator.endRun",
+        "signature": "fun endRun(runId: String)",
+        "returns": "Unit",
+        "sideEffects": "Clears RAM-only run state"
+      }
+    ]
+  }
+}
+</pdd-interface>
+<prompt>
+You are implementing `MemoryModels_Kotlin` as a production-ready domain module in the Android Kotlin package `org.goldenpass.androiduse`. Defines immutable, transport-free contracts for the memory subsystem. The primary exported surface is: MemoryScope, MemoryCandidate, RetrievedMemory, MemoryContext, sealed MemoryResult including Pending, MemoryGateway, and MemoryCoordinator.
+
+Shared Context (canonical data model — use ONLY these fields and types)
+
+<context_data_dictionary>
+<include>prompts/_context/data_dictionary.yaml</include>
+</context_data_dictionary>
+
+CONSTRAINTS: Use ONLY the field names, types, and enum values from the data dictionary above. Do NOT invent new fields or rename existing ones.
+
+Requirements
+1. Implement the domain module responsibility exactly: Defines immutable, transport-free contracts for the memory subsystem.
+2. Provide the declared contract without renaming symbols: MemoryGateway.search(query: String, scope: MemoryScope): MemoryResult<List<RetrievedMemory>>; MemoryGateway.add(candidate: MemoryCandidate, scope: MemoryScope): MemoryResult<String>; MemoryGateway.list(scope: MemoryScope): MemoryResult<List<RetrievedMemory>>; MemoryGateway.delete(memoryId: String, scope: MemoryScope): MemoryResult<Unit>; MemoryGateway.deleteAll(scope: MemoryScope): MemoryResult<Unit>; MemoryCoordinator.beginRun(task: String, scope: MemoryScope): MemoryContext; completeRun(candidate: MemoryCandidate, scope: MemoryScope): MemoryResult<String>; endRun(runId: String).
+5. Never persist or log memory text, candidate text, subject identifiers, access tokens, authorization headers, screenshots, UI trees, clipboard, notifications, coordinates, conversation history, raw reasoning, or response bodies.
+7. Preserve existing non-memory behavior, public lifecycle hooks, provider behavior, gestures, safety checks, permissions, navigation, and UI behavior unless the coordinated interface migration requires a narrow change.
+
+Dependencies
+<model_exhaustive_memoryresult_outcomes>
+<web>https://kotlinlang.org/docs/sealed-classes.html</web>
+</model_exhaustive_memoryresult_outcomes>
+
+Prompt Dependencies:
+- None.
+
+## Required Imports (from Interface Contract Table)
+- No cross-module imports; define this module in its filepath/package and use platform/library imports only.
+
+## Dependency API Reference
+- Exact module contract: `MemoryGateway.search(query: String, scope: MemoryScope): MemoryResult<List<RetrievedMemory>>; MemoryGateway.add(candidate: MemoryCandidate, scope: MemoryScope): MemoryResult<String>; MemoryGateway.list(scope: MemoryScope): MemoryResult<List<RetrievedMemory>>; MemoryGateway.delete(memoryId: String, scope: MemoryScope): MemoryResult<Unit>; MemoryGateway.deleteAll(scope: MemoryScope): MemoryResult<Unit>; MemoryCoordinator.beginRun(task: String, scope: MemoryScope): MemoryContext; completeRun(candidate: MemoryCandidate, scope: MemoryScope): MemoryResult<String>; endRun(runId: String)`.
+- Call dependency methods with exactly the declared arguments and result types. Do not invent overloads, aliases, transport fields, or alternate error types.
+- For types and endpoint fields, use the included canonical context; mention only the specific fields used in implementation comments, never duplicate schema tables.
+
+Instructions
+- Generate or update the output associated by `.pddrc` with this prompt. Use the package derived from that output filepath.
+- Inspect included existing source before editing. Keep changes narrowly scoped and make coordinated caller updates only where this prompt explicitly owns an interface migration.
+- Add focused deterministic tests or test seams appropriate to this artifact. Assertions must verify both expected behavior and absence of forbidden persistence, logging, messages, and network calls.
+- Do not introduce Android-side Mem0 SDK calls, credentials, database storage, chat-history persistence, or a DI framework.
+
+Deliverable
+- Production-ready implementation at the `.pddrc` output path for `MemoryModels_Kotlin.prompt`, with the exact five-operation `MemoryGateway` and three-operation `MemoryCoordinator` contracts above.
+- Any narrowly necessary coordinated interface/call-site updates plus deterministic tests, preserving all unrelated behavior.
+
+Implementation assumptions (explicit)
+- The architecture and shared YAML are aligned: retrieval is bounded to 4000 combined characters and stableAgentId is androiduse_assistant.
+- Kotlin imports derive from architecture filepaths and package org.goldenpass.androiduse; generated code must verify existing local declarations and avoid duplicate types.
+- Prompt dependencies generate code and therefore are described as contracts, not included as nonexistent example files.
+</prompt>
